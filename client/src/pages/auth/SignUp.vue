@@ -67,25 +67,25 @@ watch(showSuccess, (newVal) => {
 </script>
 
 <template>
-  <div class="min-vh-100 d-flex align-items-center justify-content-center bg-light py-5">
-    <div class="card shadow" style="max-width: 680px; width: 100%">
-      <div class="card-body p-4 p-md-5">
+  <div class="min-vh-100 d-flex align-items-center justify-content-center booklet-bg-cream py-5">
+    <div class="booklet-card shadow" style="max-width: 680px; width: 100%">
+      <div class="p-4 p-md-5">
         <!-- Success State -->
         <div v-if="showSuccess" class="text-center py-5">
           <div class="mb-4">
-            <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem"></i>
+            <i class="bi bi-check-circle-fill" style="font-size: 5rem; color: var(--booklet-sage);"></i>
           </div>
-          <h2 class="h4 fw-semibold text-success mb-3">Account Created Successfully!</h2>
-          <p class="lead text-muted mb-4">
+          <h2 class="booklet-font-serif mb-3" style="font-size: 1.75rem; color: var(--booklet-ink);">Welcome to BOOKLET!</h2>
+          <p class="lead mb-4" style="color: var(--booklet-ink);">
             {{ successMessage }}
           </p>
-          <p class="text-muted">You can now sign in with your credentials.</p>
+          <p style="color: var(--booklet-ink-light);">You can now sign in with your credentials.</p>
           <div class="mt-4">
-            <div class="spinner-border text-primary spinner-border-sm me-2" role="status"></div>
-            <span class="text-muted">Redirecting to sign in page in 4 seconds...</span>
+            <div class="spinner-border spinner-border-sm me-2" style="color: var(--booklet-ocean);" role="status"></div>
+            <span style="color: var(--booklet-ink-light);">Redirecting to sign in page in 4 seconds...</span>
           </div>
           <div class="mt-4">
-            <router-link to="/signin" class="btn btn-primary btn-lg">
+            <router-link to="/signin" class="booklet-btn booklet-btn-primary" style="padding: 0.875rem 2rem; font-size: 1.125rem;">
               Sign In Now <i class="bi bi-arrow-right ms-2"></i>
             </router-link>
           </div>
@@ -95,8 +95,8 @@ watch(showSuccess, (newVal) => {
         <div v-else>
           <!-- Header -->
           <div class="text-center mb-4">
-            <h2 class="h5 fw-medium">Create your account</h2>
-            <p class="text-muted mt-1">Join BOOKLET and start scanning books</p>
+            <h2 class="booklet-font-serif booklet-text-ink" style="font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem;">Begin your reading journey</h2>
+            <p class="mt-1" style="color: var(--booklet-ink-light);">Create your personal library and start collecting the stories that matter to you</p>
           </div>
 
           <!-- Error -->
@@ -229,7 +229,13 @@ watch(showSuccess, (newVal) => {
             </div>
 
             <!-- Submit Button -->
-            <button type="submit" class="btn btn-success w-100 btn-lg" :disabled="submitDisable">
+            <button 
+              type="submit" 
+              class="booklet-btn w-100" 
+              style="background-color: var(--booklet-sage); color: white; padding: 0.875rem 1.5rem; font-size: 1.125rem;"
+              :disabled="submitDisable"
+              :style="{ opacity: submitDisable ? '0.5' : '1', cursor: submitDisable ? 'not-allowed' : 'pointer' }"
+            >
               <span
                 v-if="isRegistering"
                 class="spinner-border spinner-border-sm me-2"
@@ -241,11 +247,10 @@ watch(showSuccess, (newVal) => {
           </form>
 
           <!-- Footer -->
-          <div class="text-center mt-4 small text-muted">
-            Already have an account?
-            <router-link to="/signin" class="text-primary text-decoration-none">
-              Sign in</router-link
-            >
+          <div class="text-center mt-4 small" style="padding-top: 1.5rem; border-top: 1px solid var(--booklet-border);">
+            <span style="color: var(--booklet-ink-light);">Already have an account?</span>
+            <router-link to="/signin" class="text-decoration-none ms-2" style="color: var(--booklet-ocean); font-weight: 500;">
+              Sign in</router-link>
           </div>
         </div>
       </div>
@@ -254,18 +259,30 @@ watch(showSuccess, (newVal) => {
 </template>
 
 <style scoped>
-.card {
-  border-radius: 1rem;
-  max-width: 680px;
-  margin: 0 auto;
+/* BOOKLET SignUp styling */
+.form-control:focus {
+  border-color: var(--booklet-ocean);
+  box-shadow: 0 0 0 0.2rem rgba(85, 127, 145, 0.15);
 }
 
-.btn-success {
-  background-color: #198754;
-  border-color: #198754;
+.form-label {
+  color: var(--booklet-ink);
+  font-weight: 500;
+  font-family: var(--booklet-font-sans);
 }
 
-.text-success {
-  color: #198754 !important;
+.input-group-text {
+  background-color: var(--booklet-cream-light);
+  border-color: var(--booklet-border);
+  color: var(--booklet-ink-light);
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
 }
 </style>

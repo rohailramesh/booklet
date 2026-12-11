@@ -18,36 +18,21 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="home min-vh-100 position-relative overflow-hidden d-flex flex-column">
-    <!-- Subtle Floating Books Background -->
-    <div class="bg-animation position-absolute w-100 h-100 top-0 start-0 pointer-events-none">
-      <div
-        v-for="n in floatingBooks"
-        :key="n"
-        class="floating-icon"
-        :style="{
-          '--delay': `${n * 1.2}s`,
-          '--duration': `${18 + n * 3}s`,
-          '--start-x': `${Math.random() * 100}%`,
-          '--end-x': `${Math.random() * 100 - 50}%`,
-          '--rotate': `${(Math.random() - 0.5) * 720}deg`
-        }"
-      >
-        <i class="bi bi-book fs-2 text-primary opacity-05"></i>
-      </div>
-    </div>
+  <div class="home min-vh-100 booklet-bg-cream d-flex flex-column">
 
     <!-- Hero Section -->
-    <section class="hero flex-grow-1 d-flex align-items-center py-5 position-relative">
-      <div class="container position-relative z-2">
+    <section class="hero flex-grow-1 d-flex align-items-center py-5">
+      <div class="container">
         <div class="row align-items-center justify-content-center text-center text-lg-start">
           <div class="col-lg-6">
-            <h1 class="display-4 fw-bold mb-4 stagger-fade text-gradient">
-              Never Forget a Book You Want
+            <p class="mb-3" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">
+              Good day, reader
+            </p>
+            <h1 class="booklet-font-serif mb-4" style="font-size: 3rem; font-weight: 600; color: var(--booklet-ink); line-height: 1.2;">
+              A little space for all the stories you love
             </h1>
-            <p class="lead fs-2 text-muted mb-5 stagger-fade">
-              Spot a book in the shop? Scan it instantly.<br />
-              Build your personal "want-to-read & owned" library in one beautiful place.
+            <p class="lead mb-5" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">
+              Spot a book in the shop? Scan it instantly. Build your personal library and never forget a story that caught your eye.
             </p>
 
             <div
@@ -78,16 +63,12 @@ onMounted(() => {
             </div>
           </div>
 
-          <div class="col-lg-6 mt-5 mt-lg-0 stagger-fade text-center">
-            <div class="scene position-relative d-inline-block">
-              <img
-                src="https://images.unsplash.com/photo-1526248283201-fafd30eb2b90?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                alt="Person scanning a book barcode with phone in a bookstore"
-                class="hero-img rounded-4 shadow-2xl"
-              />
-              <div class="badge-float bg-success text-white position-absolute">
-                Instant Scan → Saved!
-              </div>
+          <div class="col-lg-6 mt-5 mt-lg-0 text-center">
+            <div class="booklet-card" style="background-color: var(--booklet-seaglass-light); padding: 3rem 2rem;">
+              <i class="bi bi-book" style="font-size: 8rem; color: var(--booklet-ocean); opacity: 0.3;"></i>
+              <p class="mt-4 mb-0 booklet-font-serif" style="color: var(--booklet-ink-light); font-size: 1.25rem; font-style: italic;">
+                "Every little library starts somewhere"
+              </p>
             </div>
           </div>
         </div>
@@ -95,52 +76,56 @@ onMounted(() => {
     </section>
 
     <!-- How It Works -->
-    <section class="py-5 bg-white">
+    <section class="py-5" style="background-color: var(--booklet-cream-light);">
       <div class="container">
-        <h2 class="h3 text-center mb-5 fw-semibold stagger-fade">
-          From Bookshop to Your Library in Seconds
-        </h2>
-        <div class="row g-5 text-center">
-          <div class="col-md-4 stagger-fade">
-            <div class="step-icon mb-4"><i class="bi bi-eye fs-1 text-primary"></i></div>
-            <h4>Spot a Book</h4>
-            <p class="text-muted">Browsing in a bookstore and see something you love?</p>
-            <img
-              src="https://images.unsplash.com/photo-1765634898266-6bd03cb0fce7?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-              alt="Person browsing books in bookstore with phone"
-              class="img-fluid rounded-3 shadow-sm mt-3"
-            />
+        <div class="text-center mb-5">
+          <h2 class="booklet-font-serif mb-3" style="font-size: 2.5rem; color: var(--booklet-ink);">
+            From bookshop to your shelf
+          </h2>
+          <p style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">
+            Three simple steps to never forget a book again
+          </p>
+        </div>
+        
+        <div class="row g-4 text-center">
+          <div class="col-md-4">
+            <div class="p-4">
+              <div class="mb-3" style="width: 80px; height: 80px; margin: 0 auto; background-color: rgba(85, 127, 145, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-eye" style="font-size: 2.5rem; color: var(--booklet-ocean);"></i>
+              </div>
+              <h4 class="booklet-font-serif mb-3" style="color: var(--booklet-ink);">Spot a book</h4>
+              <p style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">
+                Browsing in a bookshop and something catches your eye
+              </p>
+            </div>
           </div>
-          <div class="col-md-4 stagger-fade">
-            <div class="step-icon mb-4"><i class="bi bi-upc-scan fs-1 text-success"></i></div>
-            <h4>Scan the Barcode</h4>
-            <p class="text-muted">Open BOOKLET and scan — no typing needed.</p>
-            <img
-              src="https://images.unsplash.com/photo-1643250048998-7ffa83ae2c63?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjB8fGJvb2tzaG9wfGVufDB8MHwwfHx8Mg%3D%3D"
-              alt="Scanning book with smartphone"
-              class="img-fluid rounded-3 shadow-sm mt-3"
-            />
+          
+          <div class="col-md-4">
+            <div class="p-4">
+              <div class="mb-3" style="width: 80px; height: 80px; margin: 0 auto; background-color: rgba(169, 185, 160, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-upc-scan" style="font-size: 2.5rem; color: var(--booklet-sage-dark);"></i>
+              </div>
+              <h4 class="booklet-font-serif mb-3" style="color: var(--booklet-ink);">Scan the barcode</h4>
+              <p style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">
+                Open BOOKLET and scan — no typing needed
+              </p>
+            </div>
           </div>
-          <div class="col-md-4 stagger-fade">
-            <div class="step-icon mb-4"><i class="bi bi-book fs-1 text-info"></i></div>
-            <h4>Own Your Library</h4>
-            <p class="text-muted">Beautiful covers, details, and your personal collection</p>
-            <img
-              src="https://images.unsplash.com/photo-1518373714866-3f1478910cc0?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGJvb2tzaG9wfGVufDB8MHwwfHx8Mg%3D%3D"
-              alt="Cozy home library bookshelf"
-              class="img-fluid rounded-3 shadow-sm mt-3"
-            />
+          
+          <div class="col-md-4">
+            <div class="p-4">
+              <div class="mb-3" style="width: 80px; height: 80px; margin: 0 auto; background-color: rgba(216, 170, 163, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-bookmark-heart" style="font-size: 2.5rem; color: var(--booklet-rose);"></i>
+              </div>
+              <h4 class="booklet-font-serif mb-3" style="color: var(--booklet-ink);">Save to your library</h4>
+              <p style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">
+                Beautiful covers and all your stories in one place
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Wave Separator -->
-    <div class="wave position-relative">
-      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
-        <path d="M0,0 C320,80 720,100 1440,20 L1440,100 L0,100 Z" fill="#ffffff" />
-      </svg>
-    </div>
   </div>
 </template>
 

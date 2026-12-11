@@ -36,13 +36,13 @@ const signIn = async () => {
 </script>
 
 <template>
-  <div class="d-flex align-items-center justify-content-center min-vh-100 bg-light">
-    <div class="card shadow" style="max-width: 440px; width: 100%">
-      <div class="card-body p-5">
+  <div class="d-flex align-items-center justify-content-center min-vh-100 booklet-bg-cream">
+    <div class="booklet-card shadow" style="max-width: 440px; width: 100%">
+      <div class="p-4">
         <!-- Header -->
         <div class="text-center mb-4">
-          <h2 class="h5 fw-medium">Welcome back</h2>
-          <p class="text-muted mt-1">Sign in to continue</p>
+          <h2 class="booklet-font-serif booklet-text-ink" style="font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem;">Welcome back</h2>
+          <p class="mt-1" style="color: var(--booklet-ink-light);">Sign in to your little library</p>
         </div>
 
         <!-- Error -->
@@ -108,7 +108,7 @@ const signIn = async () => {
           </p>
 
           <!-- Submit -->
-          <button type="submit" class="btn btn-primary w-100 mt-4" :disabled="submitDisabled">
+          <button type="submit" class="booklet-btn booklet-btn-primary w-100 mt-4" :disabled="submitDisabled">
             <span
               v-if="loading"
               class="spinner-border spinner-border-sm me-2"
@@ -120,9 +120,9 @@ const signIn = async () => {
         </form>
 
         <!-- Footer -->
-        <div class="text-center mt-4 small">
-          Don’t have an account?
-          <router-link to="/signup" class="text-primary text-decoration-none">Sign up</router-link>
+        <div class="text-center mt-4 small" style="padding-top: 1.5rem; border-top: 1px solid var(--booklet-border);">
+          <span style="color: var(--booklet-ink-light);">Don't have an account?</span>
+          <router-link to="/signup" class="text-decoration-none ms-2" style="color: var(--booklet-ocean); font-weight: 500;">Sign up</router-link>
         </div>
       </div>
     </div>
@@ -130,8 +130,21 @@ const signIn = async () => {
 </template>
 
 <style scoped>
-/* Optional: add subtle rounded corners */
-.card {
-  border-radius: 1rem;
+/* BOOKLET SignIn styling */
+.form-control:focus {
+  border-color: var(--booklet-ocean);
+  box-shadow: 0 0 0 0.2rem rgba(85, 127, 145, 0.15);
+}
+
+.form-label {
+  color: var(--booklet-ink);
+  font-weight: 500;
+  font-family: var(--booklet-font-sans);
+}
+
+.input-group-text {
+  background-color: var(--booklet-cream-light);
+  border-color: var(--booklet-border);
+  color: var(--booklet-ink-light);
 }
 </style>

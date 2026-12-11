@@ -27,26 +27,27 @@ const logOut = async () => {
 </script>
 
 <template>
-  <div class="min-vh-100 bg-light py-5">
+  <div class="min-vh-100 booklet-bg-cream py-5">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-6 col-md-8">
-          <div class="card shadow">
-            <div class="card-body p-5">
+          <div class="booklet-card">
+            <div class="p-5">
               <!-- Header -->
               <div class="text-center mb-5">
                 <div
-                  class="avatar-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3"
+                  class="d-inline-flex align-items-center justify-content-center mb-3"
+                  style="width: 100px; height: 100px; border-radius: 50%; background-color: var(--booklet-seaglass-light); color: var(--booklet-ocean);"
                 >
                   <i class="bi bi-person fs-1"></i>
                 </div>
-                <h2 class="h4 fw-semibold">My Profile</h2>
-                <p class="text-muted">Your account information</p>
+                <h2 class="booklet-font-serif mb-2" style="font-size: 2rem; color: var(--booklet-ink);">My Profile</h2>
+                <p style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">Your account information</p>
               </div>
 
               <!-- Loading state -->
               <div v-if="authStore.loading" class="text-center py-5">
-                <div class="spinner-border text-primary" role="status">
+                <div class="spinner-border" style="color: var(--booklet-ocean);" role="status">
                   <span class="visually-hidden">Loading...</span>
                 </div>
               </div>
@@ -55,39 +56,39 @@ const logOut = async () => {
               <div v-else-if="authStore.userDetail" class="profile-details">
                 <div class="row g-4">
                   <div class="col-12">
-                    <label class="form-label text-muted small text-uppercase fw-medium"
+                    <label class="form-label small fw-medium" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans); text-transform: uppercase; letter-spacing: 0.5px;"
                       >Username</label
                     >
-                    <p class="fs-5 mb-0">{{ authStore.userDetail.username || '—' }}</p>
+                    <p class="fs-5 mb-0" style="color: var(--booklet-ink); font-family: var(--booklet-font-sans);">{{ authStore.userDetail.username || '—' }}</p>
                   </div>
 
                   <div class="col-12">
-                    <label class="form-label text-muted small text-uppercase fw-medium"
+                    <label class="form-label small fw-medium" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans); text-transform: uppercase; letter-spacing: 0.5px;"
                       >Full Name</label
                     >
-                    <p class="fs-5 mb-0">
+                    <p class="fs-5 mb-0" style="color: var(--booklet-ink); font-family: var(--booklet-font-sans);">
                       {{ authStore.userDetail.first_name || '' }}
                       {{ authStore.userDetail.last_name || '' }}
                       <span
                         v-if="!authStore.userDetail.first_name && !authStore.userDetail.last_name"
-                        class="text-muted"
+                        style="color: var(--booklet-ink-light);"
                         >—</span
                       >
                     </p>
                   </div>
 
                   <div class="col-12">
-                    <label class="form-label text-muted small text-uppercase fw-medium"
+                    <label class="form-label small fw-medium" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans); text-transform: uppercase; letter-spacing: 0.5px;"
                       >Email</label
                     >
-                    <p class="fs-5 mb-0">{{ authStore.userDetail.email }}</p>
+                    <p class="fs-5 mb-0" style="color: var(--booklet-ink); font-family: var(--booklet-font-sans);">{{ authStore.userDetail.email }}</p>
                   </div>
 
                   <div class="col-12">
-                    <label class="form-label text-muted small text-uppercase fw-medium"
+                    <label class="form-label small fw-medium" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans); text-transform: uppercase; letter-spacing: 0.5px;"
                       >Member Since</label
                     >
-                    <p class="fs-5 mb-0">
+                    <p class="fs-5 mb-0" style="color: var(--booklet-ink); font-family: var(--booklet-font-sans);">
                       {{
                         new Date(authStore.userDetail.createdAt || Date.now()).toLocaleDateString(
                           undefined,
@@ -99,14 +100,14 @@ const logOut = async () => {
                 </div>
 
                 <!-- Action Buttons -->
-                <hr class="my-5" />
+                <hr class="my-5" style="border-color: var(--booklet-border);" />
 
                 <div class="d-grid gap-3">
-                  <router-link to="/books" class="btn btn-outline-primary btn-lg">
-                    <i class="bi bi-book me-2"></i>View My Books
+                  <router-link to="/books" class="booklet-btn booklet-btn-primary text-center text-decoration-none" style="padding: 0.875rem 1.5rem; font-size: 1.125rem;">
+                    <i class="bi bi-book me-2"></i>View My Library
                   </router-link>
 
-                  <button @click="logOut" class="btn btn-outline-danger btn-lg">
+                  <button @click="logOut" class="btn" style="color: var(--booklet-rose); border: 1px solid var(--booklet-rose); background: transparent; font-family: var(--booklet-font-sans); padding: 0.875rem 1.5rem; font-size: 1.125rem;">
                     <i class="bi bi-box-arrow-right me-2"></i>Sign Out
                   </button>
                 </div>
@@ -127,21 +128,10 @@ const logOut = async () => {
 </template>
 
 <style scoped>
-.avatar-circle {
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  font-size: 2.5rem;
-  background: linear-gradient(135deg, #0d6efd, #0b5ed7);
-}
-
-/* Subtle hover lift on card */
-.card {
-  border-radius: 1rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+/* BOOKLET ProfilePage Styling */
+button:hover:not(:disabled) {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
 }
 </style>

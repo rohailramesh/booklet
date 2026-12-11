@@ -96,45 +96,54 @@ const logout = async () => {
 </template>
 
 <style scoped>
+/* BOOKLET Navigation Styling */
 .elegant-navbar {
-  background: linear-gradient(135deg, #0d6efd 0%, #198754 100%) !important;
-  backdrop-filter: blur(10px);
+  background: var(--booklet-seaglass-light) !important;
+  border-bottom: 1px solid var(--booklet-border);
   padding: 0.8rem 0;
-  transition: all 0.4s ease;
+  transition: all 0.3s ease;
+  box-shadow: var(--booklet-shadow);
 }
 
 .elegant-navbar .navbar-brand {
-  color: white !important;
-  letter-spacing: 1px;
-  transition: transform 0.3s ease;
+  color: var(--booklet-ink) !important;
+  font-family: var(--booklet-font-serif);
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
 }
 
 .elegant-navbar .navbar-brand:hover {
-  transform: scale(1.05);
+  color: var(--booklet-ocean) !important;
+}
+
+.elegant-navbar .navbar-brand i {
+  color: var(--booklet-ocean);
 }
 
 /* Nav links */
 .nav-link {
-  color: rgba(255, 255, 255, 0.9) !important;
+  color: var(--booklet-ink-light) !important;
   font-weight: 500;
+  font-family: var(--booklet-font-sans);
   position: relative;
+  border-radius: var(--booklet-radius-sm);
 }
 
 .nav-link:hover {
-  color: white !important;
-  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--booklet-ink) !important;
+  background-color: rgba(85, 127, 145, 0.1);
 }
 
 .nav-link.active {
-  color: white !important;
-  background-color: rgba(255, 255, 255, 0.25);
+  color: var(--booklet-ocean) !important;
+  background-color: rgba(85, 127, 145, 0.15);
   font-weight: 600;
 }
 
 /* Icons */
 .nav-link i {
-  font-size: 1.3em;
-  transition: transform 0.3s ease;
+  font-size: 1.2em;
+  transition: transform 0.2s ease;
 }
 
 .nav-link:hover i {
@@ -143,28 +152,32 @@ const logout = async () => {
 
 /* Logout button */
 .btn-outline-light {
-  border-color: rgba(255, 255, 255, 0.5);
+  border-color: var(--booklet-rose);
+  color: var(--booklet-rose);
+  background-color: transparent;
+  font-family: var(--booklet-font-sans);
 }
 
 .btn-outline-light:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  border-color: white;
-  transform: translateY(-2px);
+  background-color: rgba(216, 170, 163, 0.1);
+  border-color: var(--booklet-rose);
+  color: var(--booklet-rose);
+  transform: translateY(-1px);
 }
 
-/* Subtle glow on active/hover */
+/* Subtle transitions */
 .transition {
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 /* Mobile improvements */
 @media (max-width: 991px) {
   .navbar-collapse {
-    background: rgba(13, 110, 253, 0.95);
+    background: var(--booklet-cream-light);
     margin-top: 1rem;
-    border-radius: 0.5rem;
+    border-radius: var(--booklet-radius-sm);
     padding: 1rem;
-    backdrop-filter: blur(10px);
+    border: 1px solid var(--booklet-border);
   }
 
   .nav-link {

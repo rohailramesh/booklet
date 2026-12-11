@@ -180,13 +180,14 @@ watch(scannedCode, (code) => {
 </script>
 
 <template>
-  <div class="min-vh-100 bg-light py-5">
+  <div class="min-vh-100 booklet-bg-cream py-5">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-8">
-          <div class="card shadow">
-            <div class="card-body p-4 p-md-5">
-              <h2 class="h4 text-center mb-4">Add a New Book</h2>
+          <div class="booklet-card">
+            <div class="p-4 p-md-5">
+              <h2 class="booklet-font-serif text-center mb-2" style="font-size: 2rem; color: var(--booklet-ink);">Add a New Book</h2>
+              <p class="text-center mb-4" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">Scan a barcode or enter ISBN manually</p>
 
               <ul class="nav nav-pills nav-fill mb-4">
                 <li class="nav-item">
@@ -245,7 +246,7 @@ watch(scannedCode, (code) => {
                   </div>
                 </div>
 
-                <div class="text-center mt-4 text-muted small">
+                <div class="text-center mt-4 small" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">
                   Point your camera at the barcode on the back of the book
                 </div>
               </div>
@@ -253,21 +254,23 @@ watch(scannedCode, (code) => {
               <!-- Manual Mode -->
               <div v-if="mode === 'manual' && !pendingISBN">
                 <div class="mb-3">
-                  <label class="form-label fw-medium">Enter ISBN-13</label>
+                  <label class="form-label fw-medium" style="color: var(--booklet-ink); font-family: var(--booklet-font-sans);">Enter ISBN-13</label>
                   <input
                     ref="manualInputRef"
                     v-model="manualISBN"
                     type="text"
                     class="form-control form-control-lg"
+                    style="border-color: var(--booklet-border); font-family: var(--booklet-font-sans);"
                     placeholder="e.g. 9780143105985"
                     @keyup.enter="submitManual"
                   />
-                  <div v-if="validateManualISBN()" class="text-danger mt-2 small">
+                  <div v-if="validateManualISBN()" class="mt-2 small" style="color: var(--booklet-rose);">
                     {{ validateManualISBN() }}
                   </div>
                 </div>
                 <button
-                  class="btn btn-primary btn-lg w-100"
+                  class="booklet-btn booklet-btn-primary w-100"
+                  style="padding: 0.875rem 1.5rem; font-size: 1.125rem;"
                   @click="submitManual"
                   :disabled="!!validateManualISBN() || !manualISBN.trim() || loading"
                 >
@@ -278,9 +281,9 @@ watch(scannedCode, (code) => {
 
               <!-- Book Preview -->
               <div v-if="pendingISBN && !loading" class="mt-4">
-                <div class="p-4 bg-white border rounded shadow-sm text-center">
-                  <i class="bi bi-check-circle-fill text-success fs-1 mb-3"></i>
-                  <h5 class="text-success">Book Found!</h5>
+                <div class="p-4 border rounded text-center" style="background-color: var(--booklet-cream-light); border-color: var(--booklet-border) !important; box-shadow: var(--booklet-shadow);">
+                  <i class="bi bi-check-circle-fill fs-1 mb-3" style="color: var(--booklet-sage);"></i>
+                  <h5 class="booklet-font-serif mb-4" style="color: var(--booklet-sage-dark);">Book Found!</h5>
 
                   <div class="d-flex gap-4 align-items-start justify-content-center my-4 flex-wrap">
                     <BookCover
@@ -294,9 +297,9 @@ watch(scannedCode, (code) => {
                       class="rounded shadow"
                     />
                     <div class="text-start">
-                      <h4>{{ bookTitle }}</h4>
-                      <p class="text-muted mb-1">{{ authorName || 'Unknown Author' }}</p>
-                      <p class="small text-muted"><strong>ISBN:</strong> {{ pendingISBN }}</p>
+                      <h4 class="booklet-font-serif" style="color: var(--booklet-ink);">{{ bookTitle }}</h4>
+                      <p class="mb-1" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">{{ authorName || 'Unknown Author' }}</p>
+                      <p class="small" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);"><strong>ISBN:</strong> {{ pendingISBN }}</p>
                     </div>
                   </div>
 
@@ -363,9 +366,7 @@ watch(scannedCode, (code) => {
 </template>
 
 <style scoped>
-.card {
-  border-radius: 1rem;
-}
+/* BOOKLET AddBookPage Styling */
 
 .scanner-wrapper {
   position: relative;

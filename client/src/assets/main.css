@@ -1,2 +1,84 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+/* BOOKLET Design System - Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* BOOKLET Design System - CSS Variables */
+:root {
+  /* Color Palette - Korean Bookshop Aesthetic */
+  --booklet-cream: #F8F5ED;
+  --booklet-cream-light: #FFFEFA;
+  --booklet-seaglass: #C5DCD5;
+  --booklet-seaglass-light: #D9E9E4;
+  --booklet-ocean: #557F91;
+  --booklet-ocean-dark: #3D5D6B;
+  --booklet-sage: #A9B9A0;
+  --booklet-sage-dark: #8A9982;
+  --booklet-rose: #D8AAA3;
+  --booklet-sand: #E6D4B8;
+  --booklet-sand-light: #F0E5D1;
+  --booklet-ink: #343C39;
+  --booklet-ink-light: #68736D;
+  --booklet-border: #E7E1D6;
+  
+  /* Typography */
+  --booklet-font-serif: 'Lora', Georgia, serif;
+  --booklet-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Spacing & Borders */
+  --booklet-radius: 16px;
+  --booklet-radius-sm: 12px;
+  --booklet-shadow: 0 2px 8px rgba(52, 60, 57, 0.08);
+  --booklet-shadow-md: 0 4px 16px rgba(52, 60, 57, 0.1);
+}
+
+/* BOOKLET Custom Classes - Available for use but not applied yet */
+.booklet-bg-cream {
+  background-color: var(--booklet-cream);
+}
+
+.booklet-bg-ocean {
+  background-color: var(--booklet-ocean);
+}
+
+.booklet-text-ink {
+  color: var(--booklet-ink);
+}
+
+.booklet-font-serif {
+  font-family: var(--booklet-font-serif);
+}
+
+.booklet-font-sans {
+  font-family: var(--booklet-font-sans);
+}
+
+/* BOOKLET Button - Custom button style */
+.booklet-btn {
+  font-family: var(--booklet-font-sans);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--booklet-radius-sm);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.booklet-btn-primary {
+  background-color: var(--booklet-ocean);
+  color: white;
+}
+
+.booklet-btn-primary:hover {
+  background-color: var(--booklet-ocean-dark);
+  color: white;
+}
+
+/* BOOKLET Card - Custom card style */
+.booklet-card {
+  background-color: var(--booklet-cream-light);
+  border-radius: var(--booklet-radius);
+  box-shadow: var(--booklet-shadow);
+  border: 1px solid var(--booklet-border);
+  padding: 1.5rem;
+}
