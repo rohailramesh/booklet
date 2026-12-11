@@ -26,6 +26,7 @@
   "devDependencies": {
     "@rushstack/eslint-patch": "^1.10.4",
     "@tsconfig/node20": "^20.1.11",
+    "@tsconfig/node26": "^26.0.2",
     "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vitejs/plugin-vue-jsx": "^5.1.6",
