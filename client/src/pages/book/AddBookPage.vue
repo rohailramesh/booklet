@@ -3,6 +3,7 @@ import { ref, watch } from 'vue'
 import { StreamBarcodeReader } from '@teckel/vue-barcode-reader'
 import { useBookStore } from '@/stores/book'
 import { useRouter } from 'vue-router'
+import BookCover from '@/components/BookCover.vue'
 
 const bookStore = useBookStore()
 const router = useRouter()
@@ -282,20 +283,16 @@ watch(scannedCode, (code) => {
                   <h5 class="text-success">Book Found!</h5>
 
                   <div class="d-flex gap-4 align-items-start justify-content-center my-4 flex-wrap">
-                    <img
-                      v-if="coverUrl"
-                      :src="coverUrl"
+                    <BookCover
+                      v-if="pendingISBN"
+                      :isbn="pendingISBN"
+                      :initial-url="coverUrl"
                       alt="Book cover"
+                      width="120px"
+                      height="180px"
+                      eager
                       class="rounded shadow"
-                      style="width: 120px; object-fit: contain"
                     />
-                    <div
-                      v-else
-                      class="bg-light border rounded d-flex align-items-center justify-content-center"
-                      style="width: 120px; height: 180px"
-                    >
-                      <i class="bi bi-book fs-2 text-muted"></i>
-                    </div>
                     <div class="text-start">
                       <h4>{{ bookTitle }}</h4>
                       <p class="text-muted mb-1">{{ authorName || 'Unknown Author' }}</p>

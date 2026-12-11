@@ -2,6 +2,7 @@
 import { onMounted, ref, computed } from 'vue'
 import { useBookStore } from '@/stores/book'
 import type { IBook } from '@/stores/types'
+import BookCover from '@/components/BookCover.vue'
 
 const bookStore = useBookStore()
 
@@ -108,27 +109,20 @@ onMounted(async () => {
       <div v-else class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         <div v-for="book in filteredBooks" :key="book._id" class="col">
           <div class="card h-100 shadow-sm hover-shadow transition">
-            <img
-              v-if="book.coverUrl"
-              :src="book.coverUrl"
-              class="card-img-top"
-              style="height: 300px; object-fit: contain"
+            <BookCover
+              :isbn="book.isbn"
+              :initial-url="book.coverUrl"
               :alt="book.title"
+              width="100%"
+              height="300px"
             />
-            <div
-              v-else
-              class="card-img-top bg-light d-flex align-items-center justify-content-center"
-              style="height: 300px"
-            >
-              <i class="bi bi-book fs-1 text-muted"></i>
-            </div>
 
             <div class="card-body d-flex flex-column">
               <h5 class="card-title mb-2">{{ book.title }}</h5>
               <p class="card-text text-muted flex-grow-1 mb-2">
                 {{ book.author || 'Unknown Author' }}
               </p>
-              <small class="text-muted mb-2">ISBN: {{ book.isbn }}</small>
+<!--              <small class="text-muted mb-2">ISBN: {{ book.isbn }}</small>-->
 
               <!-- Reading Status Dropdown -->
               <div class="mb-3">
@@ -175,19 +169,16 @@ onMounted(async () => {
           <div class="modal-body">
             <p>Are you sure you want to remove this book from your library?</p>
             <div class="d-flex align-items-center gap-3 p-3 bg-light rounded">
-              <img
-                v-if="bookToDelete?.coverUrl"
-                :src="bookToDelete.coverUrl"
+              <BookCover
+                v-if="bookToDelete"
+                :isbn="bookToDelete.isbn"
+                :initial-url="bookToDelete.coverUrl"
+                :alt="bookToDelete.title"
+                width="60px"
+                height="90px"
+                eager
                 class="rounded shadow-sm"
-                style="width: 60px; height: auto"
               />
-              <div
-                v-else
-                class="bg-white border rounded d-flex align-items-center justify-content-center"
-                style="width: 60px; height: 90px"
-              >
-                <i class="bi bi-book text-muted"></i>
-              </div>
               <div>
                 <strong>{{ bookToDelete?.title }}</strong
                 ><br />
