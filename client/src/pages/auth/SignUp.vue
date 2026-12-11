@@ -67,93 +67,73 @@ watch(showSuccess, (newVal) => {
 </script>
 
 <template>
-  <div class="min-vh-100 d-flex align-items-center justify-content-center booklet-bg-cream py-5">
-    <div class="booklet-card shadow" style="max-width: 680px; width: 100%">
-      <div class="p-4 p-md-5">
+  <div class="booklet-auth-page">
+    <div class="auth-container" style="max-width: 600px;">
+      <div class="auth-card">
         <!-- Success State -->
-        <div v-if="showSuccess" class="text-center py-5">
-          <div class="mb-4">
-            <i class="bi bi-check-circle-fill" style="font-size: 5rem; color: var(--booklet-sage);"></i>
+        <div v-if="showSuccess" class="success-state">
+          <div class="success-icon">
+            <i class="bi bi-check-circle-fill"></i>
           </div>
-          <h2 class="booklet-font-serif mb-3" style="font-size: 1.75rem; color: var(--booklet-ink);">Welcome to BOOKLET!</h2>
-          <p class="lead mb-4" style="color: var(--booklet-ink);">
-            {{ successMessage }}
-          </p>
-          <p style="color: var(--booklet-ink-light);">You can now sign in with your credentials.</p>
-          <div class="mt-4">
-            <div class="spinner-border spinner-border-sm me-2" style="color: var(--booklet-ocean);" role="status"></div>
-            <span style="color: var(--booklet-ink-light);">Redirecting to sign in page in 4 seconds...</span>
+          <h2 class="booklet-heading-md">Welcome to BOOKLET!</h2>
+          <p class="booklet-body-lg success-message">{{ successMessage }}</p>
+          <p class="booklet-body">You can now sign in with your credentials.</p>
+          <div class="redirect-notice">
+            <div class="spinner-border spinner-border-sm me-2" style="color: var(--booklet-navy);"></div>
+            <span>Redirecting to sign in page...</span>
           </div>
-          <div class="mt-4">
-            <router-link to="/signin" class="booklet-btn booklet-btn-primary" style="padding: 0.875rem 2rem; font-size: 1.125rem;">
-              Sign In Now <i class="bi bi-arrow-right ms-2"></i>
-            </router-link>
-          </div>
+          <router-link to="/signin" class="booklet-btn booklet-btn-primary booklet-btn-lg">
+            Sign In Now <i class="bi bi-arrow-right ms-2"></i>
+          </router-link>
         </div>
 
-        <!-- Registration Form (only shown when not successful yet) -->
+        <!-- Registration Form -->
         <div v-else>
           <!-- Header -->
-          <div class="text-center mb-4">
-            <h2 class="booklet-font-serif booklet-text-ink" style="font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem;">Begin your reading journey</h2>
-            <p class="mt-1" style="color: var(--booklet-ink-light);">Create your personal library and start collecting the stories that matter to you</p>
+          <div class="auth-header">
+            <h1 class="booklet-heading-md">Create Your Account</h1>
+            <p class="booklet-body">Start building your personal library today</p>
           </div>
 
           <!-- Error -->
-          <div
-            v-if="errorMessage"
-            class="alert alert-danger alert-dismissible fade show mb-4"
-            role="alert"
-          >
+          <div v-if="errorMessage" class="auth-alert error">
             {{ errorMessage }}
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="alert"
-              aria-label="Close"
-            ></button>
           </div>
 
           <!-- Form -->
-          <form @submit.prevent="signUp">
+          <form @submit.prevent="signUp" class="auth-form signup-form">
             <!-- Username -->
-            <div class="mb-3">
-              <label for="username" class="form-label">Username</label>
-              <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-person"></i></span>
-                <input
-                  v-model="registerData.username"
-                  type="text"
-                  class="form-control"
-                  id="username"
-                  placeholder="Choose a username"
-                  required
-                  :disabled="isRegistering"
-                />
-              </div>
+            <div class="form-group">
+              <label class="form-label">Username</label>
+              <input
+                v-model="registerData.username"
+                type="text"
+                class="form-input"
+                placeholder="Choose a username"
+                required
+                :disabled="isRegistering"
+              />
             </div>
 
             <!-- First Name + Last Name -->
-            <div class="row mb-3">
-              <div class="col-md-6 mb-3 mb-md-0">
-                <label for="first_name" class="form-label">First Name</label>
+            <div class="row">
+              <div class="form-group">
+                <label class="form-label">First Name</label>
                 <input
                   v-model="registerData.first_name"
                   type="text"
-                  class="form-control"
-                  id="first_name"
+                  class="form-input"
                   placeholder="First name"
                   required
                   :disabled="isRegistering"
                 />
               </div>
-              <div class="col-md-6">
-                <label for="last_name" class="form-label">Last Name</label>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
                 <input
                   v-model="registerData.last_name"
                   type="text"
-                  class="form-control"
-                  id="last_name"
+                  class="form-input"
                   placeholder="Last name"
                   required
                   :disabled="isRegistering"
@@ -162,40 +142,34 @@ watch(showSuccess, (newVal) => {
             </div>
 
             <!-- Email -->
-            <div class="mb-3">
-              <label for="email" class="form-label">Email</label>
-              <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                <input
-                  v-model="registerData.email"
-                  type="email"
-                  class="form-control"
-                  id="email"
-                  placeholder="Enter your email"
-                  required
-                  :disabled="isRegistering"
-                />
-              </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input
+                v-model="registerData.email"
+                type="email"
+                class="form-input"
+                placeholder="your@email.com"
+                required
+                :disabled="isRegistering"
+              />
             </div>
 
             <!-- Password + Confirm -->
-            <div class="row mb-4">
-              <div class="col-md-6 mb-3 mb-md-0">
-                <label for="password" class="form-label">Password</label>
-                <div class="input-group">
-                  <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <div class="row">
+              <div class="form-group">
+                <label class="form-label">Password</label>
+                <div class="password-input">
                   <input
                     v-model="registerData.password"
                     :type="passwordVisible ? 'text' : 'password'"
-                    class="form-control"
-                    id="password"
-                    placeholder="Create a password"
+                    class="form-input"
+                    placeholder="Create password"
                     required
                     :disabled="isRegistering"
                   />
                   <button
                     type="button"
-                    class="btn btn-outline-secondary"
+                    class="password-toggle"
                     @click="passwordVisible = !passwordVisible"
                     aria-label="Toggle password visibility"
                   >
@@ -203,22 +177,20 @@ watch(showSuccess, (newVal) => {
                   </button>
                 </div>
               </div>
-              <div class="col-md-6">
-                <label for="password_confirm" class="form-label">Confirm Password</label>
-                <div class="input-group">
-                  <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <div class="form-group">
+                <label class="form-label">Confirm Password</label>
+                <div class="password-input">
                   <input
                     v-model="registerData.password_confirm"
                     :type="passwordConfirmVisible ? 'text' : 'password'"
-                    class="form-control"
-                    id="password_confirm"
-                    placeholder="Confirm your password"
+                    class="form-input"
+                    placeholder="Confirm password"
                     required
                     :disabled="isRegistering"
                   />
                   <button
                     type="button"
-                    class="btn btn-outline-secondary"
+                    class="password-toggle"
                     @click="passwordConfirmVisible = !passwordConfirmVisible"
                     aria-label="Toggle password visibility"
                   >
@@ -231,26 +203,19 @@ watch(showSuccess, (newVal) => {
             <!-- Submit Button -->
             <button 
               type="submit" 
-              class="booklet-btn w-100" 
-              style="background-color: var(--booklet-sage); color: white; padding: 0.875rem 1.5rem; font-size: 1.125rem;"
+              class="booklet-btn booklet-btn-primary booklet-btn-lg"
+              style="width: 100%;"
               :disabled="submitDisable"
-              :style="{ opacity: submitDisable ? '0.5' : '1', cursor: submitDisable ? 'not-allowed' : 'pointer' }"
             >
-              <span
-                v-if="isRegistering"
-                class="spinner-border spinner-border-sm me-2"
-                role="status"
-              ></span>
-              {{ isRegistering ? 'Creating Account...' : 'Complete Registration' }}
-              <i class="bi bi-chevron-right ms-2"></i>
+              <span v-if="isRegistering" class="spinner-border spinner-border-sm me-2"></span>
+              {{ isRegistering ? 'Creating Account...' : 'Create Account' }}
             </button>
           </form>
 
           <!-- Footer -->
-          <div class="text-center mt-4 small" style="padding-top: 1.5rem; border-top: 1px solid var(--booklet-border);">
-            <span style="color: var(--booklet-ink-light);">Already have an account?</span>
-            <router-link to="/signin" class="text-decoration-none ms-2" style="color: var(--booklet-ocean); font-weight: 500;">
-              Sign in</router-link>
+          <div class="auth-footer">
+            <span>Already have an account?</span>
+            <router-link to="/signin">Sign in</router-link>
           </div>
         </div>
       </div>
@@ -259,30 +224,206 @@ watch(showSuccess, (newVal) => {
 </template>
 
 <style scoped>
-/* BOOKLET SignUp styling */
-.form-control:focus {
-  border-color: var(--booklet-ocean);
-  box-shadow: 0 0 0 0.2rem rgba(85, 127, 145, 0.15);
+/* BOOKLET SignUp Page - Inherits from auth styles */
+
+/* Auth Page Layout (copied from SignIn) */
+.booklet-auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--booklet-bg-outer);
+  padding: 2rem;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+.auth-card {
+  background-color: var(--booklet-surface-white);
+  border-radius: var(--booklet-radius);
+  padding: 3rem;
+  box-shadow: var(--booklet-shadow);
+  border: 1px solid var(--booklet-border);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.auth-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.auth-alert {
+  padding: 1rem;
+  border-radius: var(--booklet-radius-sm);
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.auth-alert.error {
+  background-color: rgba(229, 115, 115, 0.1);
+  color: var(--booklet-accent-red);
+  border: 1px solid rgba(229, 115, 115, 0.3);
+}
+
+.auth-form {
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
 }
 
 .form-label {
-  color: var(--booklet-ink);
+  display: block;
+  margin-bottom: 0.5rem;
   font-weight: 500;
+  color: var(--booklet-text-dark);
   font-family: var(--booklet-font-sans);
+  font-size: 0.9375rem;
 }
 
-.input-group-text {
-  background-color: var(--booklet-cream-light);
-  border-color: var(--booklet-border);
-  color: var(--booklet-ink-light);
+.form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--booklet-border);
+  border-radius: var(--booklet-radius-sm);
+  font-size: 1rem;
+  font-family: var(--booklet-font-sans);
+  transition: all 0.2s ease;
+  background-color: var(--booklet-surface-white);
+  color: var(--booklet-text-dark);
 }
 
-button:hover:not(:disabled) {
-  filter: brightness(0.95);
-  transform: translateY(-1px);
+.form-input:focus {
+  outline: none;
+  border-color: var(--booklet-navy);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
 }
 
-button:active:not(:disabled) {
-  transform: translateY(0);
+.form-input::placeholder {
+  color: var(--booklet-text-light);
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--booklet-text-muted);
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: var(--booklet-text-dark);
+}
+
+.password-toggle i {
+  font-size: 1.125rem;
+}
+
+.auth-footer {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--booklet-border);
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--booklet-text-body);
+}
+
+.auth-footer a {
+  color: var(--booklet-navy);
+  font-weight: 500;
+  text-decoration: none;
+  margin-left: 0.375rem;
+  transition: color 0.2s ease;
+}
+
+.auth-footer a:hover {
+  color: var(--booklet-navy-hover);
+  text-decoration: underline;
+}
+
+/* SignUp Specific */
+.signup-form .form-group {
+  margin-bottom: 1.25rem;
+}
+
+.signup-form .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 0;
+}
+
+/* Success State */
+.success-state {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.success-icon {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(72, 187, 120, 0.1);
+  border-radius: 50%;
+  color: var(--booklet-accent-green);
+}
+
+.success-icon i {
+  font-size: 3.5rem;
+}
+
+.success-state h2 {
+  margin-bottom: 1rem;
+}
+
+.success-message {
+  margin-bottom: 1rem;
+  color: var(--booklet-text-dark);
+}
+
+.redirect-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  color: var(--booklet-text-muted);
+  font-size: 0.9375rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .auth-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .booklet-auth-page {
+    padding: 1rem;
+  }
+
+  .signup-form .row {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

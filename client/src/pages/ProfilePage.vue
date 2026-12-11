@@ -27,99 +27,72 @@ const logOut = async () => {
 </script>
 
 <template>
-  <div class="min-vh-100 booklet-bg-cream py-5">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-6 col-md-8">
-          <div class="booklet-card">
-            <div class="p-5">
-              <!-- Header -->
-              <div class="text-center mb-5">
-                <div
-                  class="d-inline-flex align-items-center justify-content-center mb-3"
-                  style="width: 100px; height: 100px; border-radius: 50%; background-color: var(--booklet-seaglass-light); color: var(--booklet-ocean);"
-                >
-                  <i class="bi bi-person fs-1"></i>
-                </div>
-                <h2 class="booklet-font-serif mb-2" style="font-size: 2rem; color: var(--booklet-ink);">My Profile</h2>
-                <p style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">Your account information</p>
+  <div class="booklet-profile-page">
+    <div class="booklet-container-narrow">
+      <div class="profile-container">
+        <div class="profile-card">
+          <!-- Header -->
+          <div class="profile-header">
+            <div class="profile-avatar">
+              <i class="bi bi-person"></i>
+            </div>
+            <h1 class="booklet-heading-md">My Profile</h1>
+            <p class="booklet-body">Your account information</p>
+          </div>
+
+          <!-- Loading state -->
+          <div v-if="authStore.loading" class="profile-loading">
+            <div class="spinner-border" style="color: var(--booklet-navy);"></div>
+            <p class="booklet-body mt-3">Loading profile...</p>
+          </div>
+
+          <!-- Profile Details -->
+          <div v-else-if="authStore.userDetail" class="profile-content">
+            <div class="profile-fields">
+              <div class="profile-field">
+                <label class="field-label">Username</label>
+                <p class="field-value">{{ authStore.userDetail.username || '—' }}</p>
               </div>
 
-              <!-- Loading state -->
-              <div v-if="authStore.loading" class="text-center py-5">
-                <div class="spinner-border" style="color: var(--booklet-ocean);" role="status">
-                  <span class="visually-hidden">Loading...</span>
-                </div>
+              <div class="profile-field">
+                <label class="field-label">Full Name</label>
+                <p class="field-value">
+                  {{ authStore.userDetail.first_name || '' }}
+                  {{ authStore.userDetail.last_name || '' }}
+                  <span v-if="!authStore.userDetail.first_name && !authStore.userDetail.last_name">—</span>
+                </p>
               </div>
 
-              <!-- Profile Details -->
-              <div v-else-if="authStore.userDetail" class="profile-details">
-                <div class="row g-4">
-                  <div class="col-12">
-                    <label class="form-label small fw-medium" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans); text-transform: uppercase; letter-spacing: 0.5px;"
-                      >Username</label
-                    >
-                    <p class="fs-5 mb-0" style="color: var(--booklet-ink); font-family: var(--booklet-font-sans);">{{ authStore.userDetail.username || '—' }}</p>
-                  </div>
-
-                  <div class="col-12">
-                    <label class="form-label small fw-medium" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans); text-transform: uppercase; letter-spacing: 0.5px;"
-                      >Full Name</label
-                    >
-                    <p class="fs-5 mb-0" style="color: var(--booklet-ink); font-family: var(--booklet-font-sans);">
-                      {{ authStore.userDetail.first_name || '' }}
-                      {{ authStore.userDetail.last_name || '' }}
-                      <span
-                        v-if="!authStore.userDetail.first_name && !authStore.userDetail.last_name"
-                        style="color: var(--booklet-ink-light);"
-                        >—</span
-                      >
-                    </p>
-                  </div>
-
-                  <div class="col-12">
-                    <label class="form-label small fw-medium" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans); text-transform: uppercase; letter-spacing: 0.5px;"
-                      >Email</label
-                    >
-                    <p class="fs-5 mb-0" style="color: var(--booklet-ink); font-family: var(--booklet-font-sans);">{{ authStore.userDetail.email }}</p>
-                  </div>
-
-                  <div class="col-12">
-                    <label class="form-label small fw-medium" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans); text-transform: uppercase; letter-spacing: 0.5px;"
-                      >Member Since</label
-                    >
-                    <p class="fs-5 mb-0" style="color: var(--booklet-ink); font-family: var(--booklet-font-sans);">
-                      {{
-                        new Date(authStore.userDetail.createdAt || Date.now()).toLocaleDateString(
-                          undefined,
-                          { year: 'numeric', month: 'long', day: 'numeric' }
-                        )
-                      }}
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Action Buttons -->
-                <hr class="my-5" style="border-color: var(--booklet-border);" />
-
-                <div class="d-grid gap-3">
-                  <router-link to="/books" class="booklet-btn booklet-btn-primary text-center text-decoration-none" style="padding: 0.875rem 1.5rem; font-size: 1.125rem;">
-                    <i class="bi bi-book me-2"></i>View My Library
-                  </router-link>
-
-                  <button @click="logOut" class="btn" style="color: var(--booklet-rose); border: 1px solid var(--booklet-rose); background: transparent; font-family: var(--booklet-font-sans); padding: 0.875rem 1.5rem; font-size: 1.125rem;">
-                    <i class="bi bi-box-arrow-right me-2"></i>Sign Out
-                  </button>
-                </div>
+              <div class="profile-field">
+                <label class="field-label">Email</label>
+                <p class="field-value">{{ authStore.userDetail.email }}</p>
               </div>
 
-              <!-- Fallback if no user data -->
-              <div v-else class="text-center py-5 text-muted">
-                <i class="bi bi-person-x fs-1"></i>
-                <p class="mt-3">Unable to load profile information.</p>
-                <button @click="authStore.getUser()" class="btn btn-outline-primary">Retry</button>
+              <div class="profile-field">
+                <label class="field-label">Member Since</label>
+                <p class="field-value">
+                  {{ new Date(authStore.userDetail.createdAt || Date.now()).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) }}
+                </p>
               </div>
             </div>
+
+            <!-- Action Buttons -->
+            <div class="profile-actions">
+              <router-link to="/books" class="booklet-btn booklet-btn-primary booklet-btn-lg" style="width: 100%; text-decoration: none;">
+                <i class="bi bi-book me-2"></i>View My Library
+              </router-link>
+
+              <button @click="logOut" class="booklet-btn booklet-btn-outline booklet-btn-lg" style="width: 100%;">
+                <i class="bi bi-box-arrow-right me-2"></i>Sign Out
+              </button>
+            </div>
+          </div>
+
+          <!-- Fallback if no user data -->
+          <div v-else class="profile-error">
+            <i class="bi bi-person-x"></i>
+            <p class="booklet-body">Unable to load profile information.</p>
+            <button @click="authStore.getUser()" class="booklet-btn booklet-btn-secondary">Retry</button>
           </div>
         </div>
       </div>
@@ -128,10 +101,144 @@ const logOut = async () => {
 </template>
 
 <style scoped>
-/* BOOKLET ProfilePage Styling */
-button:hover:not(:disabled) {
-  filter: brightness(0.95);
-  transform: translateY(-1px);
-  transition: all 0.2s ease;
+/* BOOKLET Profile Page */
+.booklet-profile-page {
+  min-height: 100vh;
+  background-color: var(--booklet-bg-outer);
+  padding: 3rem 0 5rem;
+}
+
+.profile-container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.profile-card {
+  background-color: var(--booklet-surface-white);
+  border-radius: var(--booklet-radius);
+  padding: 3rem;
+  box-shadow: var(--booklet-shadow);
+  border: 1px solid var(--booklet-border);
+}
+
+.profile-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--booklet-border);
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--booklet-slate-bg);
+  color: var(--booklet-slate);
+  border-radius: 50%;
+}
+
+.profile-avatar i {
+  font-size: 3rem;
+}
+
+.profile-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.profile-loading {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.profile-content {
+  animation: fadeIn 0.3s ease;
+}
+
+.profile-fields {
+  margin-bottom: 2.5rem;
+}
+
+.profile-field {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--booklet-border);
+}
+
+.profile-field:last-child {
+  border-bottom: none;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--booklet-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+  font-family: var(--booklet-font-sans);
+}
+
+.field-value {
+  font-size: 1.125rem;
+  color: var(--booklet-text-dark);
+  margin: 0;
+  font-family: var(--booklet-font-sans);
+}
+
+.profile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--booklet-border);
+}
+
+.profile-error {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.profile-error i {
+  font-size: 3.5rem;
+  color: var(--booklet-text-muted);
+  margin-bottom: 1rem;
+}
+
+.profile-error p {
+  margin-bottom: 1.5rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .booklet-profile-page {
+    padding: 2rem 0 3rem;
+  }
+
+  .profile-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile-avatar i {
+    font-size: 2.5rem;
+  }
 }
 </style>

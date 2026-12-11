@@ -180,185 +180,170 @@ watch(scannedCode, (code) => {
 </script>
 
 <template>
-  <div class="min-vh-100 booklet-bg-cream py-5">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <div class="booklet-card">
-            <div class="p-4 p-md-5">
-              <h2 class="booklet-font-serif text-center mb-2" style="font-size: 2rem; color: var(--booklet-ink);">Add a New Book</h2>
-              <p class="text-center mb-4" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">Scan a barcode or enter ISBN manually</p>
+  <div class="booklet-add-book-page">
+    <div class="booklet-container-narrow">
+      <div class="add-book-container">
+        <div class="add-book-header">
+          <h1 class="booklet-heading-lg">Add a New Book</h1>
+          <p class="booklet-body">Scan a barcode or enter ISBN manually to add to your library</p>
+        </div>
 
-              <ul class="nav nav-pills nav-fill mb-4">
-                <li class="nav-item">
-                  <button
-                    class="nav-link"
-                    :class="{ active: mode === 'scan' }"
-                    @click="mode = 'scan'"
-                  >
-                    <i class="bi bi-upc-scan me-2"></i>Scan Barcode
-                  </button>
-                </li>
-                <li class="nav-item">
-                  <button
-                    class="nav-link"
-                    :class="{ active: mode === 'manual' }"
-                    @click="mode = 'manual'"
-                  >
-                    <i class="bi bi-keyboard me-2"></i>Manual Entry
-                  </button>
-                </li>
-              </ul>
+        <div class="mode-switcher">
+          <button
+            class="mode-btn"
+            :class="{ active: mode === 'scan' }"
+            @click="mode = 'scan'"
+          >
+            <i class="bi bi-upc-scan"></i>
+            <span>Scan Barcode</span>
+          </button>
+          <button
+            class="mode-btn"
+            :class="{ active: mode === 'manual' }"
+            @click="mode = 'manual'"
+          >
+            <i class="bi bi-keyboard"></i>
+            <span>Manual Entry</span>
+          </button>
+        </div>
 
-              <!-- Scan Mode -->
-              <div v-if="mode === 'scan' && !pendingISBN">
-                <div class="scanner-wrapper">
-                  <!-- <StreamBarcodeReader
-                    @decode="(text: string) => (scannedCode = text)"
-                    @loaded="scannerLoaded = true"
-                    autofocus
-                  /> -->
-                  <StreamBarcodeReader
-                    no-front-cameras
-                    landscape
-                    :msBetweenDecoding="300"
-                    @decode="(text: string) => (scannedCode = text)"
-                    @loaded="scannerLoaded = true"
-                  />
+        <!-- Scan Mode -->
+        <div v-if="mode === 'scan' && !pendingISBN" class="scan-section">
+          <div class="scanner-wrapper">
+            <StreamBarcodeReader
+              no-front-cameras
+              landscape
+              :msBetweenDecoding="300"
+              @decode="(text: string) => (scannedCode = text)"
+              @loaded="scannerLoaded = true"
+            />
 
-                  <!-- Loading overlay -->
-                  <div v-if="!scannerLoaded" class="overlay loading">
-                    <div class="spinner-border text-light" role="status"></div>
-                    <p class="mt-2 text-light">Loading camera...</p>
-                  </div>
+            <!-- Loading overlay -->
+            <div v-if="!scannerLoaded" class="overlay loading">
+              <div class="spinner-border text-light" role="status"></div>
+              <p class="mt-2 text-light">Loading camera...</p>
+            </div>
 
-                  <!-- Brief scanned code display -->
-                  <div v-if="scannedCode && !pendingISBN && !lookupError" class="overlay result">
-                    <div class="result-box">
-                      Scanned: <strong>{{ scannedCode }}</strong>
-                    </div>
-                  </div>
-
-                  <!-- Error overlay -->
-                  <div v-if="lookupError && !loading" class="overlay error">
-                    <div class="alert alert-warning mb-3">{{ lookupError }}</div>
-                    <button class="btn btn-light" @click="resetScanner">Try Again</button>
-                  </div>
-                </div>
-
-                <div class="text-center mt-4 small" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">
-                  Point your camera at the barcode on the back of the book
-                </div>
+            <!-- Brief scanned code display -->
+            <div v-if="scannedCode && !pendingISBN && !lookupError" class="overlay result">
+              <div class="result-box">
+                Scanned: <strong>{{ scannedCode }}</strong>
               </div>
+            </div>
 
-              <!-- Manual Mode -->
-              <div v-if="mode === 'manual' && !pendingISBN">
-                <div class="mb-3">
-                  <label class="form-label fw-medium" style="color: var(--booklet-ink); font-family: var(--booklet-font-sans);">Enter ISBN-13</label>
-                  <input
-                    ref="manualInputRef"
-                    v-model="manualISBN"
-                    type="text"
-                    class="form-control form-control-lg"
-                    style="border-color: var(--booklet-border); font-family: var(--booklet-font-sans);"
-                    placeholder="e.g. 9780143105985"
-                    @keyup.enter="submitManual"
-                  />
-                  <div v-if="validateManualISBN()" class="mt-2 small" style="color: var(--booklet-rose);">
-                    {{ validateManualISBN() }}
-                  </div>
-                </div>
-                <button
-                  class="booklet-btn booklet-btn-primary w-100"
-                  style="padding: 0.875rem 1.5rem; font-size: 1.125rem;"
-                  @click="submitManual"
-                  :disabled="!!validateManualISBN() || !manualISBN.trim() || loading"
-                >
-                  <span v-if="loading" class="spinner-border spinner-border-sm me-2"></span>
-                  Lookup Book
+            <!-- Error overlay -->
+            <div v-if="lookupError && !loading" class="overlay error">
+              <div class="alert alert-warning mb-3">{{ lookupError }}</div>
+              <button class="btn btn-light" @click="resetScanner">Try Again</button>
+            </div>
+          </div>
+          <p class="scan-hint">Point your camera at the barcode on the back of the book</p>
+        </div>
+
+        <!-- Manual Mode -->
+        <div v-if="mode === 'manual' && !pendingISBN" class="manual-section">
+          <div class="manual-input-group">
+            <label class="manual-label">Enter ISBN-13</label>
+            <input
+              ref="manualInputRef"
+              v-model="manualISBN"
+              type="text"
+              class="manual-input"
+              placeholder="e.g. 9780143105985"
+              @keyup.enter="submitManual"
+            />
+            <div v-if="validateManualISBN()" class="manual-error">
+              {{ validateManualISBN() }}
+            </div>
+          </div>
+          <button
+            class="booklet-btn booklet-btn-primary booklet-btn-lg"
+            style="width: 100%;"
+            @click="submitManual"
+            :disabled="!!validateManualISBN() || !manualISBN.trim() || loading"
+          >
+            <span v-if="loading" class="spinner-border spinner-border-sm me-2"></span>
+            Lookup Book
+          </button>
+        </div>
+
+        <!-- Book Preview -->
+        <div v-if="pendingISBN && !loading" class="book-preview">
+          <div class="preview-card">
+            <div class="preview-header">
+              <i class="bi bi-check-circle-fill"></i>
+              <h3>Book Found!</h3>
+            </div>
+
+            <div class="preview-content">
+              <BookCover
+                v-if="pendingISBN"
+                :isbn="pendingISBN"
+                :initial-url="coverUrl"
+                alt="Book cover"
+                width="140px"
+                height="210px"
+                eager
+                class="preview-cover"
+              />
+              <div class="preview-info">
+                <h4 class="preview-title">{{ bookTitle }}</h4>
+                <p class="preview-author">{{ authorName || 'Unknown Author' }}</p>
+                <p class="preview-isbn"><strong>ISBN:</strong> {{ pendingISBN }}</p>
+              </div>
+            </div>
+
+            <div v-if="lookupError.includes('already in your library')" class="duplicate-notice">
+              <p class="duplicate-text">✓ This book is already in your library!</p>
+              <div class="preview-actions">
+                <router-link to="/books" class="booklet-btn booklet-btn-primary">
+                  View Library
+                </router-link>
+                <button class="booklet-btn booklet-btn-secondary" @click="cancelPreview">
+                  Scan Another
                 </button>
               </div>
-
-              <!-- Book Preview -->
-              <div v-if="pendingISBN && !loading" class="mt-4">
-                <div class="p-4 border rounded text-center" style="background-color: var(--booklet-cream-light); border-color: var(--booklet-border) !important; box-shadow: var(--booklet-shadow);">
-                  <i class="bi bi-check-circle-fill fs-1 mb-3" style="color: var(--booklet-sage);"></i>
-                  <h5 class="booklet-font-serif mb-4" style="color: var(--booklet-sage-dark);">Book Found!</h5>
-
-                  <div class="d-flex gap-4 align-items-start justify-content-center my-4 flex-wrap">
-                    <BookCover
-                      v-if="pendingISBN"
-                      :isbn="pendingISBN"
-                      :initial-url="coverUrl"
-                      alt="Book cover"
-                      width="120px"
-                      height="180px"
-                      eager
-                      class="rounded shadow"
-                    />
-                    <div class="text-start">
-                      <h4 class="booklet-font-serif" style="color: var(--booklet-ink);">{{ bookTitle }}</h4>
-                      <p class="mb-1" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);">{{ authorName || 'Unknown Author' }}</p>
-                      <p class="small" style="color: var(--booklet-ink-light); font-family: var(--booklet-font-sans);"><strong>ISBN:</strong> {{ pendingISBN }}</p>
-                    </div>
-                  </div>
-
-                  <div v-if="lookupError.includes('already in your library')" class="my-4">
-                    <p class="text-primary fs-5">✓ This book is already in your library!</p>
-                    <div class="d-flex gap-2 mt-3">
-                      <router-link to="/books" class="btn btn-primary flex-fill"
-                        >View Library</router-link
-                      >
-                      <button class="btn btn-outline-secondary" @click="cancelPreview">
-                        Scan Another
-                      </button>
-                    </div>
-                  </div>
-                  <div v-else>
-                    <div v-if="lookupError" class="alert alert-warning">Error looking up book</div>
-                    <div v-if="saveError" class="alert alert-danger mt-3">
-                      Book already exists. Please check your library!
-                    </div>
-                    
-                    <!-- Reading Status Selector -->
-                    <div class="mb-3">
-                      <label class="form-label fw-medium">Reading Status</label>
-                      <select v-model="readingStatus" class="form-select">
-                        <option value="to-read">To Read</option>
-                        <option value="read">Already Read</option>
-                      </select>
-                    </div>
-
-                    <div class="d-flex gap-2 mt-4">
-                      <button
-                        class="btn btn-success flex-fill"
-                        @click="saveBook"
-                        :disabled="loading"
-                      >
-                        <span v-if="loading" class="spinner-border spinner-border-sm me-2"></span>
-                        Save to My Books
-                      </button>
-                      <button class="btn btn-outline-secondary" @click="cancelPreview">
-                        Cancel
-                      </button>
-                    </div>
-                  </div>
-                </div>
+            </div>
+            <div v-else>
+              <div v-if="lookupError" class="preview-alert error">{{ lookupError }}</div>
+              <div v-if="saveError" class="preview-alert error">{{ saveError }}</div>
+              
+              <!-- Reading Status Selector -->
+              <div class="status-selector">
+                <label class="status-label">Reading Status</label>
+                <select v-model="readingStatus" class="status-select">
+                  <option value="to-read">To Read</option>
+                  <option value="read">Already Read</option>
+                </select>
               </div>
 
-              <!-- Loading during lookup -->
-              <div v-if="loading && pendingISBN" class="text-center py-5">
-                <div class="spinner-border text-primary" style="width: 3rem; height: 3rem"></div>
-                <p class="mt-3 text-muted">Looking up book details...</p>
-              </div>
-
-              <div class="text-center mt-5">
-                <router-link to="/books" class="btn btn-link text-muted">
-                  ← Back to My Books
-                </router-link>
+              <div class="preview-actions">
+                <button
+                  class="booklet-btn booklet-btn-primary"
+                  @click="saveBook"
+                  :disabled="loading"
+                >
+                  <span v-if="loading" class="spinner-border spinner-border-sm me-2"></span>
+                  Save to My Library
+                </button>
+                <button class="booklet-btn booklet-btn-outline" @click="cancelPreview">
+                  Cancel
+                </button>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Loading during lookup -->
+        <div v-if="loading && pendingISBN" class="loading-state">
+          <div class="spinner-border" style="color: var(--booklet-navy); width: 3rem; height: 3rem;"></div>
+          <p class="booklet-body mt-3">Looking up book details...</p>
+        </div>
+
+        <div class="back-link">
+          <router-link to="/books" class="booklet-body-sm" style="color: var(--booklet-text-muted);">
+            ← Back to My Library
+          </router-link>
         </div>
       </div>
     </div>
@@ -366,16 +351,87 @@ watch(scannedCode, (code) => {
 </template>
 
 <style scoped>
-/* BOOKLET AddBookPage Styling */
+/* BOOKLET Add Book Page */
+.booklet-add-book-page {
+  min-height: 100vh;
+  background-color: var(--booklet-bg-outer);
+  padding: 3rem 0 5rem;
+}
+
+.add-book-container {
+  background-color: var(--booklet-surface-white);
+  border-radius: var(--booklet-radius);
+  padding: 3rem;
+  box-shadow: var(--booklet-shadow);
+  border: 1px solid var(--booklet-border);
+}
+
+.add-book-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.add-book-header h1 {
+  margin-bottom: 0.75rem;
+}
+
+/* Mode Switcher */
+.mode-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  padding: 0.5rem;
+  background-color: var(--booklet-bg-page);
+  border-radius: var(--booklet-radius-md);
+}
+
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem;
+  background-color: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--booklet-radius-sm);
+  color: var(--booklet-text-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--booklet-font-sans);
+}
+
+.mode-btn i {
+  font-size: 2rem;
+}
+
+.mode-btn:hover {
+  background-color: var(--booklet-surface-white);
+  color: var(--booklet-navy);
+}
+
+.mode-btn.active {
+  background-color: var(--booklet-surface-white);
+  border-color: var(--booklet-navy);
+  color: var(--booklet-navy);
+  box-shadow: var(--booklet-shadow-sm);
+}
+
+/* Scan Section */
+.scan-section {
+  animation: fadeIn 0.3s ease;
+}
 
 .scanner-wrapper {
   position: relative;
   width: 100%;
-  height: 400px;
+  height: 450px;
   background: #000;
-  border-radius: 12px;
+  border-radius: var(--booklet-radius);
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--booklet-shadow-md);
+  margin-bottom: 1rem;
 }
 
 .scanner-wrapper :deep(video) {
@@ -391,22 +447,271 @@ watch(scannedCode, (code) => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.75);
   color: white;
-  padding: 20px;
+  padding: 2rem;
   text-align: center;
 }
 
 .result-box {
-  background: rgba(0, 0, 0, 0.8);
-  padding: 16px 32px;
-  border-radius: 12px;
-  font-size: 1.5rem;
-  border: 3px solid limegreen;
-  font-weight: bold;
+  background: rgba(72, 187, 120, 0.95);
+  padding: 1.25rem 2rem;
+  border-radius: var(--booklet-radius-md);
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
-.error .alert {
-  max-width: 80%;
+.scan-hint {
+  text-align: center;
+  color: var(--booklet-text-muted);
+  font-size: 0.9375rem;
+}
+
+/* Manual Section */
+.manual-section {
+  animation: fadeIn 0.3s ease;
+}
+
+.manual-input-group {
+  margin-bottom: 1.5rem;
+}
+
+.manual-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--booklet-text-dark);
+  font-family: var(--booklet-font-sans);
+}
+
+.manual-input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--booklet-border);
+  border-radius: var(--booklet-radius-sm);
+  font-size: 1.125rem;
+  font-family: var(--booklet-font-sans);
+  transition: all 0.2s ease;
+}
+
+.manual-input:focus {
+  outline: none;
+  border-color: var(--booklet-navy);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+}
+
+.manual-error {
+  margin-top: 0.5rem;
+  color: var(--booklet-accent-red);
+  font-size: 0.875rem;
+}
+
+/* Book Preview */
+.book-preview {
+  margin-top: 2rem;
+  animation: fadeIn 0.4s ease;
+}
+
+.preview-card {
+  background-color: var(--booklet-slate-bg);
+  border-radius: var(--booklet-radius);
+  padding: 2.5rem;
+  border: 1px solid var(--booklet-slate-lighter);
+}
+
+.preview-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.preview-header i {
+  font-size: 3.5rem;
+  color: var(--booklet-accent-green);
+  margin-bottom: 0.75rem;
+}
+
+.preview-header h3 {
+  font-family: var(--booklet-font-serif);
+  font-size: 1.75rem;
+  color: var(--booklet-text-dark);
+  margin: 0;
+}
+
+.preview-content {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.preview-cover {
+  border-radius: var(--booklet-radius-sm);
+  box-shadow: var(--booklet-shadow-md);
+}
+
+.preview-info {
+  flex: 1;
+  min-width: 250px;
+}
+
+.preview-title {
+  font-family: var(--booklet-font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--booklet-text-dark);
+  margin-bottom: 0.5rem;
+}
+
+.preview-author {
+  font-size: 1.125rem;
+  color: var(--booklet-text-body);
+  margin-bottom: 0.75rem;
+}
+
+.preview-isbn {
+  font-size: 0.9375rem;
+  color: var(--booklet-text-muted);
+}
+
+.duplicate-notice {
+  text-align: center;
+  padding: 1.5rem;
+  background-color: rgba(66, 153, 225, 0.1);
+  border-radius: var(--booklet-radius-sm);
+  margin-bottom: 1.5rem;
+}
+
+.duplicate-text {
+  font-size: 1.25rem;
+  color: var(--booklet-accent-blue);
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.preview-alert {
+  padding: 1rem;
+  border-radius: var(--booklet-radius-sm);
+  margin-bottom: 1rem;
+}
+
+.preview-alert.error {
+  background-color: rgba(229, 115, 115, 0.1);
+  color: var(--booklet-accent-red);
+}
+
+.status-selector {
+  margin-bottom: 1.5rem;
+}
+
+.status-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--booklet-text-dark);
+  font-family: var(--booklet-font-sans);
+}
+
+.status-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--booklet-border);
+  border-radius: var(--booklet-radius-sm);
+  background-color: var(--booklet-surface-white);
+  color: var(--booklet-text-body);
+  font-family: var(--booklet-font-sans);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: var(--booklet-navy);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+}
+
+.preview-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.preview-actions .booklet-btn {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* Loading State */
+.loading-state {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+/* Back Link */
+.back-link {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.back-link a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back-link a:hover {
+  color: var(--booklet-navy) !important;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .booklet-add-book-page {
+    padding: 2rem 0 3rem;
+  }
+
+  .add-book-container {
+    padding: 2rem 1.5rem;
+  }
+
+  .scanner-wrapper {
+    height: 350px;
+  }
+
+  .preview-card {
+    padding: 1.75rem;
+  }
+
+  .preview-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .preview-info {
+    text-align: center;
+  }
+
+  .mode-switcher {
+    gap: 0.5rem;
+  }
+
+  .mode-btn {
+    padding: 1rem 0.75rem;
+  }
+
+  .mode-btn i {
+    font-size: 1.75rem;
+  }
 }
 </style>

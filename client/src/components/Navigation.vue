@@ -39,149 +39,285 @@ const logout = async () => {
 </script>
 
 <template>
-  <nav class="navbar navbar-expand-lg navbar-dark shadow-lg sticky-top elegant-navbar">
-    <div class="container-fluid">
+  <nav class="booklet-nav">
+    <div class="booklet-nav-container">
       <!-- Brand -->
       <router-link
-        class="navbar-brand fw-bold fs-3 d-flex align-items-center"
+        class="booklet-nav-brand"
         to="/"
         @click="navbarCollapsed = true"
       >
-        <i class="bi bi-book me-2"></i>
-        {{ appTitle }}
+        <i class="bi bi-book-fill"></i>
+        <span>{{ appTitle }}</span>
       </router-link>
+
+      <!-- Desktop Menu -->
+      <div class="booklet-nav-menu">
+        <router-link
+          v-for="item in menuItemsFiltered"
+          :key="item.title"
+          :to="item.path"
+          class="booklet-nav-link"
+          active-class="active"
+        >
+          {{ item.title }}
+        </router-link>
+
+        <!-- Logout (authenticated only) -->
+        <button
+          v-if="isAuthenticated"
+          class="booklet-nav-logout"
+          @click="logout"
+        >
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Logout</span>
+        </button>
+      </div>
 
       <!-- Mobile toggle -->
       <button
-        class="navbar-toggler border-0"
+        class="booklet-nav-toggle"
         type="button"
         @click="navbarCollapsed = !navbarCollapsed"
         :aria-expanded="!navbarCollapsed"
         aria-label="Toggle navigation"
       >
-        <span class="navbar-toggler-icon"></span>
+        <i :class="navbarCollapsed ? 'bi bi-list' : 'bi bi-x-lg'"></i>
       </button>
+    </div>
 
-      <!-- Menu -->
-      <div :class="['collapse', 'navbar-collapse', { show: !navbarCollapsed }]">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li v-for="item in menuItemsFiltered" :key="item.title" class="nav-item">
-            <router-link
-              :to="item.path"
-              class="nav-link px-3 py-2 rounded-3 transition"
-              active-class="active"
-              @click="navbarCollapsed = true"
-            >
-              <i :class="['bi', item.icon, 'me-2']"></i>
-              {{ item.title }}
-            </router-link>
-          </li>
-        </ul>
+    <!-- Mobile Menu -->
+    <div v-if="!navbarCollapsed" class="booklet-nav-mobile">
+      <router-link
+        v-for="item in menuItemsFiltered"
+        :key="item.title"
+        :to="item.path"
+        class="booklet-nav-mobile-link"
+        active-class="active"
+        @click="navbarCollapsed = true"
+      >
+        <i :class="['bi', item.icon]"></i>
+        <span>{{ item.title }}</span>
+      </router-link>
 
-        <!-- Logout (authenticated only) -->
-        <ul v-if="isAuthenticated" class="navbar-nav ms-lg-auto">
-          <li class="nav-item">
-            <button
-              class="nav-link btn btn-outline-light rounded-3 px-4 py-2 transition"
-              @click="logout"
-            >
-              <i class="bi bi-box-arrow-right me-2"></i>
-              Logout
-            </button>
-          </li>
-        </ul>
-      </div>
+      <!-- Logout (authenticated only) -->
+      <button
+        v-if="isAuthenticated"
+        class="booklet-nav-mobile-link logout"
+        @click="logout"
+      >
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Logout</span>
+      </button>
     </div>
   </nav>
 </template>
 
 <style scoped>
-/* BOOKLET Navigation Styling */
-.elegant-navbar {
-  background: var(--booklet-seaglass-light) !important;
+/* BOOKLET Navigation - Minimal & Clean */
+.booklet-nav {
+  background-color: var(--booklet-surface-white);
   border-bottom: 1px solid var(--booklet-border);
-  padding: 0.8rem 0;
-  transition: all 0.3s ease;
-  box-shadow: var(--booklet-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--booklet-shadow-sm);
 }
 
-.elegant-navbar .navbar-brand {
-  color: var(--booklet-ink) !important;
+.booklet-nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand */
+.booklet-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
   font-family: var(--booklet-font-serif);
-  letter-spacing: 0.5px;
-  transition: color 0.3s ease;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--booklet-text-dark);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  letter-spacing: -0.01em;
 }
 
-.elegant-navbar .navbar-brand:hover {
-  color: var(--booklet-ocean) !important;
+.booklet-nav-brand i {
+  font-size: 1.75rem;
+  color: var(--booklet-navy);
 }
 
-.elegant-navbar .navbar-brand i {
-  color: var(--booklet-ocean);
+.booklet-nav-brand:hover {
+  color: var(--booklet-navy);
 }
 
-/* Nav links */
-.nav-link {
-  color: var(--booklet-ink-light) !important;
+/* Desktop Menu */
+.booklet-nav-menu {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.booklet-nav-link {
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
   font-weight: 500;
-  font-family: var(--booklet-font-sans);
-  position: relative;
+  color: var(--booklet-text-body);
+  text-decoration: none;
   border-radius: var(--booklet-radius-sm);
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
-.nav-link:hover {
-  color: var(--booklet-ink) !important;
-  background-color: rgba(85, 127, 145, 0.1);
+.booklet-nav-link:hover {
+  color: var(--booklet-text-dark);
+  background-color: var(--booklet-bg-page);
 }
 
-.nav-link.active {
-  color: var(--booklet-ocean) !important;
-  background-color: rgba(85, 127, 145, 0.15);
+.booklet-nav-link.active {
+  color: var(--booklet-navy);
+  background-color: rgba(30, 58, 95, 0.08);
   font-weight: 600;
 }
 
-/* Icons */
-.nav-link i {
-  font-size: 1.2em;
-  transition: transform 0.2s ease;
-}
-
-.nav-link:hover i {
-  transform: translateY(-2px);
-}
-
-/* Logout button */
-.btn-outline-light {
-  border-color: var(--booklet-rose);
-  color: var(--booklet-rose);
-  background-color: transparent;
+.booklet-nav-logout {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  margin-left: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--booklet-text-muted);
+  background: transparent;
+  border: 1px solid var(--booklet-border);
+  border-radius: var(--booklet-radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
   font-family: var(--booklet-font-sans);
 }
 
-.btn-outline-light:hover {
-  background-color: rgba(216, 170, 163, 0.1);
-  border-color: var(--booklet-rose);
-  color: var(--booklet-rose);
-  transform: translateY(-1px);
+.booklet-nav-logout:hover {
+  color: var(--booklet-text-dark);
+  border-color: var(--booklet-border-dark);
+  background-color: var(--booklet-bg-page);
 }
 
-/* Subtle transitions */
-.transition {
+.booklet-nav-logout i {
+  font-size: 1rem;
+}
+
+/* Mobile Toggle */
+.booklet-nav-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--booklet-text-dark);
+  cursor: pointer;
+  border-radius: var(--booklet-radius-sm);
   transition: all 0.2s ease;
 }
 
-/* Mobile improvements */
-@media (max-width: 991px) {
-  .navbar-collapse {
-    background: var(--booklet-cream-light);
-    margin-top: 1rem;
-    border-radius: var(--booklet-radius-sm);
-    padding: 1rem;
-    border: 1px solid var(--booklet-border);
+.booklet-nav-toggle:hover {
+  background-color: var(--booklet-bg-page);
+}
+
+.booklet-nav-toggle i {
+  font-size: 1.5rem;
+}
+
+/* Mobile Menu */
+.booklet-nav-mobile {
+  background-color: var(--booklet-surface-white);
+  border-top: 1px solid var(--booklet-border);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.booklet-nav-mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--booklet-text-body);
+  text-decoration: none;
+  border-radius: var(--booklet-radius-sm);
+  transition: all 0.2s ease;
+  background: transparent;
+  border: none;
+  font-family: var(--booklet-font-sans);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.booklet-nav-mobile-link:hover {
+  color: var(--booklet-text-dark);
+  background-color: var(--booklet-bg-page);
+}
+
+.booklet-nav-mobile-link.active {
+  color: var(--booklet-navy);
+  background-color: rgba(30, 58, 95, 0.08);
+  font-weight: 600;
+}
+
+.booklet-nav-mobile-link i {
+  font-size: 1.25rem;
+  width: 1.5rem;
+  text-align: center;
+}
+
+.booklet-nav-mobile-link.logout {
+  color: var(--booklet-text-muted);
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--booklet-border);
+  padding-top: 1.25rem;
+}
+
+/* Desktop breakpoint */
+@media (min-width: 992px) {
+  .booklet-nav-menu {
+    display: flex;
   }
 
-  .nav-link {
-    padding: 0.8rem 1rem !important;
+  .booklet-nav-toggle {
+    display: none;
+  }
+
+  .booklet-nav-mobile {
+    display: none;
+  }
+}
+
+/* Mobile spacing */
+@media (max-width: 991px) {
+  .booklet-nav-container {
+    padding: 0 1rem;
+    height: 64px;
+  }
+
+  .booklet-nav-brand {
+    font-size: 1.25rem;
+  }
+
+  .booklet-nav-brand i {
+    font-size: 1.5rem;
   }
 }
 </style>

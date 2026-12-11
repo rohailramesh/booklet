@@ -36,13 +36,13 @@ const signIn = async () => {
 </script>
 
 <template>
-  <div class="d-flex align-items-center justify-content-center min-vh-100 booklet-bg-cream">
-    <div class="booklet-card shadow" style="max-width: 440px; width: 100%">
-      <div class="p-4">
+  <div class="booklet-auth-page">
+    <div class="auth-container">
+      <div class="auth-card">
         <!-- Header -->
-        <div class="text-center mb-4">
-          <h2 class="booklet-font-serif booklet-text-ink" style="font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem;">Welcome back</h2>
-          <p class="mt-1" style="color: var(--booklet-ink-light);">Sign in to your little library</p>
+        <div class="auth-header">
+          <h1 class="booklet-heading-md">Welcome Back</h1>
+          <p class="booklet-body">Sign in to access your library</p>
         </div>
 
         <!-- Error -->
@@ -63,37 +63,31 @@ const signIn = async () => {
         <!-- Form -->
         <form @submit.prevent="signIn">
           <!-- Email -->
-          <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <div class="input-group">
-              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-              <input
-                v-model="loginData.email"
-                type="email"
-                class="form-control"
-                id="email"
-                placeholder="Enter your email"
-                required
-              />
-            </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input
+              v-model="loginData.email"
+              type="email"
+              class="form-input"
+              placeholder="your@email.com"
+              required
+            />
           </div>
 
           <!-- Password -->
-          <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
-            <div class="input-group">
-              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="password-input">
               <input
                 v-model="loginData.password"
                 :type="visible ? 'text' : 'password'"
-                class="form-control"
-                id="password"
+                class="form-input"
                 placeholder="Enter your password"
                 required
               />
               <button
                 type="button"
-                class="btn btn-outline-secondary"
+                class="password-toggle"
                 @click="visible = !visible"
                 aria-label="Toggle password visibility"
               >
@@ -102,27 +96,19 @@ const signIn = async () => {
             </div>
           </div>
 
-          <!-- Persistent login info -->
-          <p class="text-muted small mt-2">
-            You’ll stay signed in on this device for up to 30 days.
-          </p>
-
           <!-- Submit -->
-          <button type="submit" class="booklet-btn booklet-btn-primary w-100 mt-4" :disabled="submitDisabled">
-            <span
-              v-if="loading"
-              class="spinner-border spinner-border-sm me-2"
-              role="status"
-              aria-hidden="true"
-            ></span>
-            Sign in
+          <button type="submit" class="booklet-btn booklet-btn-primary booklet-btn-lg" style="width: 100%;" :disabled="submitDisabled">
+            <span v-if="loading" class="spinner-border spinner-border-sm me-2"></span>
+            Sign In
           </button>
+
+          <p class="persist-note">You'll stay signed in on this device for up to 30 days.</p>
         </form>
 
         <!-- Footer -->
-        <div class="text-center mt-4 small" style="padding-top: 1.5rem; border-top: 1px solid var(--booklet-border);">
-          <span style="color: var(--booklet-ink-light);">Don't have an account?</span>
-          <router-link to="/signup" class="text-decoration-none ms-2" style="color: var(--booklet-ocean); font-weight: 500;">Sign up</router-link>
+        <div class="auth-footer">
+          <span>Don't have an account?</span>
+          <router-link to="/signup">Sign up</router-link>
         </div>
       </div>
     </div>
@@ -130,21 +116,154 @@ const signIn = async () => {
 </template>
 
 <style scoped>
-/* BOOKLET SignIn styling */
-.form-control:focus {
-  border-color: var(--booklet-ocean);
-  box-shadow: 0 0 0 0.2rem rgba(85, 127, 145, 0.15);
+/* BOOKLET Auth Pages */
+.booklet-auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--booklet-bg-outer);
+  padding: 2rem;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 460px;
+}
+
+.auth-card {
+  background-color: var(--booklet-surface-white);
+  border-radius: var(--booklet-radius);
+  padding: 3rem;
+  box-shadow: var(--booklet-shadow);
+  border: 1px solid var(--booklet-border);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.auth-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.auth-alert {
+  padding: 1rem;
+  border-radius: var(--booklet-radius-sm);
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.auth-alert.error {
+  background-color: rgba(229, 115, 115, 0.1);
+  color: var(--booklet-accent-red);
+  border: 1px solid rgba(229, 115, 115, 0.3);
+}
+
+.auth-form {
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
 }
 
 .form-label {
-  color: var(--booklet-ink);
+  display: block;
+  margin-bottom: 0.5rem;
   font-weight: 500;
+  color: var(--booklet-text-dark);
   font-family: var(--booklet-font-sans);
+  font-size: 0.9375rem;
 }
 
-.input-group-text {
-  background-color: var(--booklet-cream-light);
-  border-color: var(--booklet-border);
-  color: var(--booklet-ink-light);
+.form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--booklet-border);
+  border-radius: var(--booklet-radius-sm);
+  font-size: 1rem;
+  font-family: var(--booklet-font-sans);
+  transition: all 0.2s ease;
+  background-color: var(--booklet-surface-white);
+  color: var(--booklet-text-dark);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--booklet-navy);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+}
+
+.form-input::placeholder {
+  color: var(--booklet-text-light);
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--booklet-text-muted);
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: var(--booklet-text-dark);
+}
+
+.password-toggle i {
+  font-size: 1.125rem;
+}
+
+.persist-note {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--booklet-text-muted);
+}
+
+.auth-footer {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--booklet-border);
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--booklet-text-body);
+}
+
+.auth-footer a {
+  color: var(--booklet-navy);
+  font-weight: 500;
+  text-decoration: none;
+  margin-left: 0.375rem;
+  transition: color 0.2s ease;
+}
+
+.auth-footer a:hover {
+  color: var(--booklet-navy-hover);
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .auth-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .booklet-auth-page {
+    padding: 1rem;
+  }
 }
 </style>
