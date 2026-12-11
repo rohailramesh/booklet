@@ -33,6 +33,12 @@ const BookSchema = new Schema(
       type: String,
       enum: ["scan", "manual"],
     },
+
+    readingStatus: {
+      type: String,
+      enum: ["to-read", "read"],
+      default: "to-read",
+    },
   },
   {
     timestamps: true,

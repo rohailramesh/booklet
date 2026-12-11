@@ -34,6 +34,7 @@ export interface IBook {
   author?: string
   coverUrl?: string
   user: string // user id
+  readingStatus?: 'to-read' | 'read'
   createdAt?: string
 }
 

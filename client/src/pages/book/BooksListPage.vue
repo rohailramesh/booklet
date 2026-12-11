@@ -1,8 +1,20 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, computed } from 'vue'
 import { useBookStore } from '@/stores/book'
+import type { IBook } from '@/stores/types'
 
 const bookStore = useBookStore()
+
+// Filter state
+const filterStatus = ref<'all' | 'to-read' | 'read'>('all')
+
+// Filtered books based on selected status
+const filteredBooks = computed(() => {
+  if (filterStatus.value === 'all') {
+    return bookStore.books
+  }
+  return bookStore.books.filter((book) => book.readingStatus === filterStatus.value)
+})
 
 // For delete confirmation modal
 const bookToDelete = ref<any>(null) // Holds the book object we're considering deleting
@@ -35,6 +47,15 @@ const closeModal = () => {
   bookToDelete.value = null
 }
 
+// Update book status
+const updateStatus = async (book: IBook, newStatus: 'to-read' | 'read') => {
+  try {
+    await bookStore.updateBookStatus(book._id, newStatus)
+  } catch (err) {
+    console.error('Failed to update book status:', err)
+  }
+}
+
 onMounted(async () => {
   await bookStore.fetchBooks()
 })
@@ -43,11 +64,19 @@ onMounted(async () => {
 <template>
   <div class="min-vh-100 bg-light py-5">
     <div class="container">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3">My Books</h1>
-        <router-link to="/books/add" class="btn btn-primary">
-          <i class="bi bi-plus-circle me-2"></i>Add Book
-        </router-link>
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <h1 class="h3 mb-0">My Books</h1>
+        <div class="d-flex gap-2 align-items-center">
+          <!-- Filter Dropdown -->
+          <select v-model="filterStatus" class="form-select" style="width: auto">
+            <option value="all">All Books</option>
+            <option value="to-read">To Read</option>
+            <option value="read">Already Read</option>
+          </select>
+          <router-link to="/books/add" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>Add Book
+          </router-link>
+        </div>
       </div>
 
       <!-- Loading -->
@@ -66,9 +95,18 @@ onMounted(async () => {
         </router-link>
       </div>
 
+      <!-- Empty Filter State -->
+      <div v-else-if="filteredBooks.length === 0" class="text-center py-5 text-muted">
+        <i class="bi bi-funnel display-1"></i>
+        <p class="mt-3 fs-5">No books match the selected filter.</p>
+        <button @click="filterStatus = 'all'" class="btn btn-outline-primary">
+          Show All Books
+        </button>
+      </div>
+
       <!-- Books Grid -->
       <div v-else class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-        <div v-for="book in bookStore.books" :key="book._id" class="col">
+        <div v-for="book in filteredBooks" :key="book._id" class="col">
           <div class="card h-100 shadow-sm hover-shadow transition">
             <img
               v-if="book.coverUrl"
@@ -90,7 +128,19 @@ onMounted(async () => {
               <p class="card-text text-muted flex-grow-1 mb-2">
                 {{ book.author || 'Unknown Author' }}
               </p>
-              <small class="text-muted mb-3">ISBN: {{ book.isbn }}</small>
+              <small class="text-muted mb-2">ISBN: {{ book.isbn }}</small>
+
+              <!-- Reading Status Dropdown -->
+              <div class="mb-3">
+                <select
+                  :value="book.readingStatus || 'to-read'"
+                  @change="updateStatus(book, ($event.target as HTMLSelectElement).value as 'to-read' | 'read')"
+                  class="form-select form-select-sm"
+                >
+                  <option value="to-read">📚 To Read</option>
+                  <option value="read">✓ Already Read</option>
+                </select>
+              </div>
 
               <button @click="confirmDelete(book)" class="btn btn-outline-danger btn-sm mt-auto">
                 <i class="bi bi-trash me-1"></i>Remove

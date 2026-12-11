@@ -17,6 +17,7 @@ const hasScanned = ref(false)
 const bookTitle = ref('')
 const authorName = ref('')
 const coverUrl = ref('')
+const readingStatus = ref<'to-read' | 'read'>('to-read')
 
 // UI states
 const loading = ref(false)
@@ -123,7 +124,8 @@ const saveBook = async () => {
       isbn: pendingISBN.value,
       title: bookTitle.value,
       author: authorName.value || undefined,
-      coverUrl: coverUrl.value || undefined
+      coverUrl: coverUrl.value || undefined,
+      readingStatus: readingStatus.value
     })
     router.push('/books')
   } catch (err: any) {
@@ -142,6 +144,7 @@ const cancelPreview = () => {
   bookTitle.value = ''
   authorName.value = ''
   coverUrl.value = ''
+  readingStatus.value = 'to-read'
   lookupError.value = ''
   saveError.value = ''
   scannedCode.value = null
@@ -316,6 +319,16 @@ watch(scannedCode, (code) => {
                     <div v-if="saveError" class="alert alert-danger mt-3">
                       Book already exists. Please check your library!
                     </div>
+                    
+                    <!-- Reading Status Selector -->
+                    <div class="mb-3">
+                      <label class="form-label fw-medium">Reading Status</label>
+                      <select v-model="readingStatus" class="form-select">
+                        <option value="to-read">To Read</option>
+                        <option value="read">Already Read</option>
+                      </select>
+                    </div>
+
                     <div class="d-flex gap-2 mt-4">
                       <button
                         class="btn btn-success flex-fill"

@@ -2,10 +2,8 @@ const mongoose = require("mongoose");
 
 async function connect() {
   try {
-    await mongoose.connect(process.env.DATABASE_URI, {
-      useUnifiedTopology: true,
-      useNewUrlParser: true,
-    });
+    // Mongoose 8.x: useNewUrlParser and useUnifiedTopology are no longer needed
+    await mongoose.connect(process.env.DATABASE_URI);
   } catch (e) {
     console.log(e);
   }
