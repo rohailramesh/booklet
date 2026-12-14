@@ -57,13 +57,15 @@ export async function clearImageCache(): Promise<boolean> {
 
   try {
     const registration = await navigator.serviceWorker.ready
-    if (registration.active) {
+    const activeWorker = registration.active
+    
+    if (activeWorker) {
       return new Promise((resolve) => {
         const messageChannel = new MessageChannel()
         messageChannel.port1.onmessage = (event) => {
           resolve(event.data.success || false)
         }
-        registration.active.postMessage(
+        activeWorker.postMessage(
           { type: 'CLEAR_IMAGE_CACHE' },
           [messageChannel.port2]
         )
