@@ -56,7 +56,7 @@ onUnmounted(() => {
 
 .scroll-to-top {
   position: fixed;
-  bottom: 2rem;
+  bottom: 6rem; /* Above theme toggle button */
   right: 2rem;
   width: 48px;
   height: 48px;
@@ -128,7 +128,7 @@ onUnmounted(() => {
 /* Responsive - Adjust position on mobile */
 @media (max-width: 768px) {
   .scroll-to-top {
-    bottom: 1.5rem;
+    bottom: 5.5rem; /* Above theme toggle */
     right: 1.5rem;
     width: 44px;
     height: 44px;
@@ -138,7 +138,7 @@ onUnmounted(() => {
 
 @media (max-width: 480px) {
   .scroll-to-top {
-    bottom: 1rem;
+    bottom: 5rem; /* Above theme toggle */
     right: 1rem;
     width: 40px;
     height: 40px;
