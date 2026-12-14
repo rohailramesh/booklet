@@ -8,13 +8,29 @@ const bookStore = useBookStore()
 
 // Filter state
 const filterStatus = ref<'all' | 'to-read' | 'read'>('all')
+const searchQuery = ref('')
 
-// Filtered books based on selected status
+// Filtered books based on status and search
 const filteredBooks = computed(() => {
-  if (filterStatus.value === 'all') {
-    return bookStore.books
+  let books = bookStore.books
+
+  // Filter by status
+  if (filterStatus.value !== 'all') {
+    books = books.filter((book) => book.readingStatus === filterStatus.value)
   }
-  return bookStore.books.filter((book) => book.readingStatus === filterStatus.value)
+
+  // Filter by search query
+  if (searchQuery.value.trim()) {
+    const query = searchQuery.value.toLowerCase().trim()
+    books = books.filter((book) => {
+      const title = book.title?.toLowerCase() || ''
+      const author = book.author?.toLowerCase() || ''
+      const isbn = book.isbn?.toLowerCase() || ''
+      return title.includes(query) || author.includes(query) || isbn.includes(query)
+    })
+  }
+
+  return books
 })
 
 // For delete confirmation modal
@@ -99,30 +115,52 @@ onMounted(async () => {
     <!-- Main Content -->
     <section class="booklet-library-content">
       <div class="booklet-container">
-        <!-- Collection Navigation -->
-        <nav class="collection-nav" v-if="bookStore.books.length > 0">
-          <button 
-            @click="filterStatus = 'all'"
-            class="nav-tab"
-            :class="{ active: filterStatus === 'all' }"
-          >
-            All Books
-          </button>
-          <button 
-            @click="filterStatus = 'to-read'"
-            class="nav-tab"
-            :class="{ active: filterStatus === 'to-read' }"
-          >
-            To Read
-          </button>
-          <button 
-            @click="filterStatus = 'read'"
-            class="nav-tab"
-            :class="{ active: filterStatus === 'read' }"
-          >
-            Already Read
-          </button>
-        </nav>
+        <!-- Search and Navigation -->
+        <div class="library-controls" v-if="bookStore.books.length > 0">
+          <!-- Search Bar -->
+          <div class="search-bar">
+            <i class="bi bi-search search-icon"></i>
+            <input
+              v-model="searchQuery"
+              type="text"
+              class="search-input"
+              placeholder="Search by title, author, or ISBN..."
+            />
+            <button
+              v-if="searchQuery"
+              @click="searchQuery = ''"
+              class="search-clear"
+              aria-label="Clear search"
+            >
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+
+          <!-- Collection Navigation -->
+          <nav class="collection-nav">
+            <button 
+              @click="filterStatus = 'all'"
+              class="nav-tab"
+              :class="{ active: filterStatus === 'all' }"
+            >
+              All Books
+            </button>
+            <button 
+              @click="filterStatus = 'to-read'"
+              class="nav-tab"
+              :class="{ active: filterStatus === 'to-read' }"
+            >
+              To Read
+            </button>
+            <button 
+              @click="filterStatus = 'read'"
+              class="nav-tab"
+              :class="{ active: filterStatus === 'read' }"
+            >
+              Already Read
+            </button>
+          </nav>
+        </div>
 
         <!-- Loading -->
         <div v-if="bookStore.loading" class="empty-state">
@@ -144,13 +182,28 @@ onMounted(async () => {
           </router-link>
         </div>
 
-        <!-- Empty Filter State -->
+        <!-- Empty Filter/Search State -->
         <div v-else-if="filteredBooks.length === 0" class="empty-collection">
           <h2 class="empty-heading">Nothing here yet.</h2>
-          <p class="empty-text">
+          <p class="empty-text" v-if="searchQuery">
+            No books match "{{ searchQuery }}".
+          </p>
+          <p class="empty-text" v-else>
             Try a different section of your collection.
           </p>
-          <button @click="filterStatus = 'all'" class="add-book-link">
+          <button 
+            v-if="searchQuery"
+            @click="searchQuery = ''" 
+            class="add-book-link"
+          >
+            <i class="bi bi-x-circle"></i>
+            <span>Clear search</span>
+          </button>
+          <button 
+            v-else
+            @click="filterStatus = 'all'" 
+            class="add-book-link"
+          >
             <i class="bi bi-grid"></i>
             <span>Show all books</span>
           </button>
@@ -373,11 +426,78 @@ onMounted(async () => {
   padding: 3rem 0 5rem;
 }
 
+/* Library Controls */
+.library-controls {
+  margin-bottom: 3rem;
+}
+
+/* Search Bar */
+.search-bar {
+  position: relative;
+  margin-bottom: 2rem;
+  max-width: 600px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--booklet-text-muted);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.875rem 3rem 0.875rem 3rem;
+  border: 2px solid var(--booklet-border);
+  border-radius: 8px;
+  background: var(--booklet-surface-white);
+  color: var(--booklet-text-dark);
+  font-size: 0.9375rem;
+  font-family: var(--booklet-font-sans);
+  transition: all 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--booklet-green);
+  box-shadow: 0 0 0 3px rgba(92, 116, 87, 0.1);
+}
+
+.search-input::placeholder {
+  color: var(--booklet-text-light);
+}
+
+.search-clear {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--booklet-text-muted);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-size: 0.75rem;
+}
+
+.search-clear:hover {
+  background: var(--booklet-bg-page);
+  color: var(--booklet-text-dark);
+}
+
 /* Collection Navigation Tabs */
 .collection-nav {
   display: flex;
   gap: 0;
-  margin-bottom: 3rem;
   border-bottom: 1px solid var(--booklet-border);
 }
 
@@ -588,6 +708,14 @@ onMounted(async () => {
 
   .collection-summary {
     flex-wrap: wrap;
+  }
+
+  .search-bar {
+    max-width: 100%;
+  }
+
+  .search-input {
+    font-size: 1rem;
   }
 
   .collection-nav {

@@ -184,8 +184,8 @@ watch(scannedCode, (code) => {
     <div class="booklet-container-narrow">
       <div class="add-book-container">
         <div class="add-book-header">
-          <h1 class="booklet-heading-lg">Add a New Book</h1>
-          <p class="booklet-body">Scan a barcode or enter ISBN manually to add to your library</p>
+          <h1 class="add-book-heading">Add a New Book</h1>
+          <p class="add-book-subtitle">Scan a barcode or enter ISBN manually to add to your library</p>
         </div>
 
         <div class="mode-switcher">
@@ -371,8 +371,22 @@ watch(scannedCode, (code) => {
   margin-bottom: 2.5rem;
 }
 
-.add-book-header h1 {
+.add-book-heading {
+  font-family: var(--booklet-font-serif);
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--booklet-text-dark);
   margin-bottom: 0.75rem;
+  letter-spacing: -0.015em;
+}
+
+.add-book-subtitle {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--booklet-text-body);
+  font-family: var(--booklet-font-sans);
+  margin: 0;
 }
 
 /* Mode Switcher */
@@ -408,13 +422,13 @@ watch(scannedCode, (code) => {
 
 .mode-btn:hover {
   background-color: var(--booklet-surface-white);
-  color: var(--booklet-navy);
+  color: var(--booklet-green);
 }
 
 .mode-btn.active {
   background-color: var(--booklet-surface-white);
-  border-color: var(--booklet-navy);
-  color: var(--booklet-navy);
+  border-color: var(--booklet-green);
+  color: var(--booklet-green);
   box-shadow: var(--booklet-shadow-sm);
 }
 
@@ -496,8 +510,8 @@ watch(scannedCode, (code) => {
 
 .manual-input:focus {
   outline: none;
-  border-color: var(--booklet-navy);
-  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+  border-color: var(--booklet-green);
+  box-shadow: 0 0 0 3px rgba(92, 116, 87, 0.1);
 }
 
 .manual-error {
@@ -627,8 +641,8 @@ watch(scannedCode, (code) => {
 
 .status-select:focus {
   outline: none;
-  border-color: var(--booklet-navy);
-  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+  border-color: var(--booklet-green);
+  box-shadow: 0 0 0 3px rgba(92, 116, 87, 0.1);
 }
 
 .preview-actions {
@@ -660,7 +674,7 @@ watch(scannedCode, (code) => {
 }
 
 .back-link a:hover {
-  color: var(--booklet-navy) !important;
+  color: var(--booklet-green) !important;
 }
 
 /* Animation */

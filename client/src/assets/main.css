@@ -144,7 +144,7 @@ body {
 }
 
 .booklet-heading-sm {
-  font-family: var(--booklet-font-sans);
+  font-family: var(--booklet-font-serif);
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.4;
@@ -152,18 +152,21 @@ body {
 }
 
 .booklet-body-lg {
+  font-family: var(--booklet-font-sans);
   font-size: 1.125rem;
   line-height: 1.6;
   color: var(--booklet-text-body);
 }
 
 .booklet-body {
+  font-family: var(--booklet-font-sans);
   font-size: 1rem;
   line-height: 1.6;
   color: var(--booklet-text-body);
 }
 
 .booklet-body-sm {
+  font-family: var(--booklet-font-sans);
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--booklet-text-muted);
@@ -176,7 +179,7 @@ body {
   justify-content: center;
   font-family: var(--booklet-font-sans);
   padding: 0.75rem 1.75rem;
-  border-radius: 100px;
+  border-radius: 4px;
   font-weight: 500;
   font-size: 1rem;
   transition: all 0.2s ease;
@@ -187,15 +190,15 @@ body {
 }
 
 .booklet-btn-primary {
-  background-color: var(--booklet-navy);
+  background-color: var(--booklet-forest);
   color: white;
 }
 
 .booklet-btn-primary:hover:not(:disabled) {
-  background-color: var(--booklet-navy-hover);
+  background-color: var(--booklet-charcoal);
   color: white;
   transform: translateY(-1px);
-  box-shadow: var(--booklet-shadow-md);
+  box-shadow: 0 4px 12px rgba(45, 62, 43, 0.2);
 }
 
 .booklet-btn-primary:active:not(:disabled) {
@@ -208,24 +211,26 @@ body {
 }
 
 .booklet-btn-secondary {
-  background-color: var(--booklet-slate-bg);
-  color: var(--booklet-slate);
+  background-color: var(--booklet-bg-page);
+  color: var(--booklet-text-dark);
+  border: 1px solid var(--booklet-border);
 }
 
 .booklet-btn-secondary:hover:not(:disabled) {
-  background-color: var(--booklet-slate-lighter);
-  color: var(--booklet-slate);
+  background-color: var(--booklet-surface-white);
+  border-color: var(--booklet-border-dark);
+  color: var(--booklet-text-dark);
   transform: translateY(-1px);
 }
 
 .booklet-btn-outline {
   background-color: transparent;
-  color: var(--booklet-navy);
-  border: 2px solid var(--booklet-navy);
+  color: var(--booklet-green);
+  border: 2px solid var(--booklet-green);
 }
 
 .booklet-btn-outline:hover:not(:disabled) {
-  background-color: var(--booklet-navy);
+  background-color: var(--booklet-green);
   color: white;
   transform: translateY(-1px);
 }

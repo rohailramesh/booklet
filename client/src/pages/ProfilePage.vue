@@ -36,8 +36,8 @@ const logOut = async () => {
             <div class="profile-avatar">
               <i class="bi bi-person"></i>
             </div>
-            <h1 class="booklet-heading-md">My Profile</h1>
-            <p class="booklet-body">Your account information</p>
+            <h1 class="profile-heading">My Profile</h1>
+            <p class="profile-subtitle">Your account information</p>
           </div>
 
           <!-- Loading state -->
@@ -144,8 +144,22 @@ const logOut = async () => {
   font-size: 3rem;
 }
 
-.profile-header h1 {
+.profile-heading {
+  font-family: var(--booklet-font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--booklet-text-dark);
   margin-bottom: 0.5rem;
+  letter-spacing: -0.015em;
+}
+
+.profile-subtitle {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--booklet-text-body);
+  font-family: var(--booklet-font-sans);
+  margin: 0;
 }
 
 .profile-loading {

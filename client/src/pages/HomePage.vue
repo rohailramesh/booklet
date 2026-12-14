@@ -125,6 +125,11 @@ onMounted(() => {
               <div class="phone-interface">
                 <div class="phone-screen">
                   <div class="scan-view">
+                    <!-- App header with logo -->
+                    <div class="phone-header">
+                      <img src="/booklet-logo.png" alt="BOOKLET" class="phone-logo" />
+                    </div>
+
                     <!-- Scanning viewfinder -->
                     <div class="viewfinder">
                       <div class="corner tl"></div>
@@ -622,19 +627,35 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 3rem 1.5rem 2rem;
+  padding: 1.5rem 1.5rem 2rem;
   background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+}
+
+/* Phone Header */
+.phone-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--booklet-border);
+  margin-bottom: 1rem;
+}
+
+.phone-logo {
+  height: 28px;
+  width: auto;
 }
 
 /* Viewfinder */
 .viewfinder {
-  width: 180px;
-  height: 180px;
+  width: 160px;
+  height: 160px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  margin-top: 0.5rem;
 }
 
 .corner {
