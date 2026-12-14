@@ -1,0 +1,366 @@
+@import "tailwindcss";
+
+/* Import Bootstrap for utility classes that Tailwind v4 handles differently */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* BOOKLET Design System - Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* BOOKLET Design System - CSS Variables */
+:root {
+  /* Color Palette - Authentic Book & Reading Aesthetic */
+  /* Warm ivory / off-white backgrounds */
+  --booklet-bg-ivory: #FAF7F2;
+  --booklet-bg-beige: #F5F1E8;
+  --booklet-bg-page: #FEFDFB;
+  
+  /* Clean white surfaces */
+  --booklet-surface-white: #FFFFFF;
+  --booklet-surface-cream: #FBF9F4;
+  
+  /* Botanical green - main brand accent */
+  --booklet-green: #5C7457;
+  --booklet-green-muted: #7A8F74;
+  --booklet-green-light: #A4B59F;
+  --booklet-green-bg: #EDF1EC;
+  
+  /* Deep forest green and charcoal for contrast */
+  --booklet-forest: #2D3E2B;
+  --booklet-charcoal: #2A2D2E;
+  --booklet-charcoal-soft: #3F4344;
+  
+  /* Natural earthy tones */
+  --booklet-earth-brown: #8B7355;
+  --booklet-earth-terracotta: #B77B6A;
+  --booklet-earth-sage: #9BA896;
+  
+  /* Text colors - warm and readable */
+  --booklet-text-dark: #2A2D2E;
+  --booklet-text-body: #4D4F50;
+  --booklet-text-muted: #6B6E70;
+  --booklet-text-light: #9A9C9E;
+  
+  /* Borders and dividers - subtle */
+  --booklet-border: #E8E4DD;
+  --booklet-border-dark: #D5CFC4;
+  
+  /* Legacy accent colors (for compatibility) */
+  --booklet-accent-green: #5C7457;
+  --booklet-accent-blue: #6B8291;
+  --booklet-accent-amber: #C9A56A;
+  --booklet-accent-red: #B77B6A;
+  
+  /* Typography */
+  --booklet-font-serif: 'Lora', Georgia, serif;
+  --booklet-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Spacing & Borders - softer, less rounded */
+  --booklet-radius: 8px;
+  --booklet-radius-md: 6px;
+  --booklet-radius-sm: 4px;
+  --booklet-radius-lg: 12px;
+  
+  /* Shadows - warm and soft */
+  --booklet-shadow-xs: 0 1px 2px rgba(42, 45, 46, 0.04);
+  --booklet-shadow-sm: 0 2px 4px rgba(42, 45, 46, 0.06);
+  --booklet-shadow: 0 4px 8px rgba(42, 45, 46, 0.08);
+  --booklet-shadow-md: 0 8px 16px rgba(42, 45, 46, 0.1);
+  --booklet-shadow-lg: 0 12px 24px rgba(42, 45, 46, 0.12);
+  
+  /* Legacy navy (keeping for button compatibility) */
+  --booklet-navy: #2D3E2B;
+  --booklet-navy-dark: #1F2A1E;
+  --booklet-navy-hover: #3D4E3B;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  /* Dark backgrounds */
+  --booklet-bg-ivory: #0f1210;
+  --booklet-bg-beige: #161816;
+  --booklet-bg-page: #1a1c1a;
+  
+  /* Dark surfaces */
+  --booklet-surface-white: #1e201e;
+  --booklet-surface-cream: #232523;
+  
+  /* Keep greens vibrant but suitable for dark */
+  --booklet-green: #8ca687;
+  --booklet-green-muted: #9bb596;
+  --booklet-green-light: #adc5a8;
+  --booklet-green-bg: #1e2a1e;
+  
+  /* Dark contrast colors - keep buttons readable */
+  --booklet-forest: #8ca687;
+  --booklet-charcoal: #b5b7b5;
+  
+  /* Dark text colors - ensure readability */
+  --booklet-text-dark: #e5e7e5;
+  --booklet-text-body: #c8cac8;
+  --booklet-text-muted: #9a9c9a;
+  --booklet-text-light: #6e706e;
+  
+  /* Dark borders - subtle but visible */
+  --booklet-border: #2f322f;
+  --booklet-border-dark: #3f423f;
+  
+  /* Adjust earth tones for dark mode */
+  --booklet-earth-brown: #b59a7f;
+  --booklet-earth-terracotta: #d9a594;
+  
+  /* Adjust shadows for dark mode */
+  --booklet-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --booklet-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+  --booklet-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  --booklet-shadow-md: 0 8px 16px rgba(0, 0, 0, 0.6);
+  --booklet-shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.7);
+}
+
+/* BOOKLET Base Styles */
+body {
+  font-family: var(--booklet-font-sans);
+  color: var(--booklet-text-body);
+  background-color: var(--booklet-bg-ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Ensure images don't become too bright in dark mode */
+[data-theme="dark"] img:not(.nav-logo):not(.hero-logo):not(.footer-logo):not(.phone-logo) {
+  opacity: 0.9;
+}
+
+/* Fix logo brightness in dark mode */
+[data-theme="dark"] .nav-logo,
+[data-theme="dark"] .footer-logo,
+[data-theme="dark"] .phone-logo {
+  filter: brightness(3.0) contrast(1.1);
+}
+
+/* BOOKLET Utility Classes */
+.booklet-bg-outer {
+  background-color: var(--booklet-bg-outer);
+}
+
+.booklet-bg-page {
+  background-color: var(--booklet-bg-page);
+}
+
+.booklet-surface-white {
+  background-color: var(--booklet-surface-white);
+}
+
+.booklet-text-dark {
+  color: var(--booklet-text-dark);
+}
+
+.booklet-text-body {
+  color: var(--booklet-text-body);
+}
+
+.booklet-text-muted {
+  color: var(--booklet-text-muted);
+}
+
+.booklet-font-serif {
+  font-family: var(--booklet-font-serif);
+}
+
+.booklet-font-sans {
+  font-family: var(--booklet-font-sans);
+}
+
+/* BOOKLET Typography Scale */
+.booklet-heading-xl {
+  font-family: var(--booklet-font-serif);
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--booklet-text-dark);
+  letter-spacing: -0.02em;
+}
+
+.booklet-heading-lg {
+  font-family: var(--booklet-font-serif);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--booklet-text-dark);
+  letter-spacing: -0.015em;
+}
+
+.booklet-heading-md {
+  font-family: var(--booklet-font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--booklet-text-dark);
+}
+
+.booklet-heading-sm {
+  font-family: var(--booklet-font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--booklet-text-dark);
+}
+
+.booklet-body-lg {
+  font-family: var(--booklet-font-sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--booklet-text-body);
+}
+
+.booklet-body {
+  font-family: var(--booklet-font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--booklet-text-body);
+}
+
+.booklet-body-sm {
+  font-family: var(--booklet-font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--booklet-text-muted);
+}
+
+/* BOOKLET Buttons */
+.booklet-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--booklet-font-sans);
+  padding: 0.75rem 1.75rem;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+.booklet-btn-primary {
+  background-color: var(--booklet-forest);
+  color: white;
+}
+
+.booklet-btn-primary:hover:not(:disabled) {
+  background-color: var(--booklet-charcoal);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(45, 62, 43, 0.2);
+}
+
+[data-theme="dark"] .booklet-btn-primary {
+  background-color: var(--booklet-green);
+  color: var(--booklet-bg-ivory);
+}
+
+[data-theme="dark"] .booklet-btn-primary:hover:not(:disabled) {
+  background-color: var(--booklet-green-light);
+  color: var(--booklet-bg-ivory);
+}
+
+.booklet-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.booklet-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.booklet-btn-secondary {
+  background-color: var(--booklet-bg-page);
+  color: var(--booklet-text-dark);
+  border: 1px solid var(--booklet-border);
+}
+
+.booklet-btn-secondary:hover:not(:disabled) {
+  background-color: var(--booklet-surface-white);
+  border-color: var(--booklet-border-dark);
+  color: var(--booklet-text-dark);
+  transform: translateY(-1px);
+}
+
+.booklet-btn-outline {
+  background-color: transparent;
+  color: var(--booklet-green);
+  border: 2px solid var(--booklet-green);
+}
+
+.booklet-btn-outline:hover:not(:disabled) {
+  background-color: var(--booklet-green);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.booklet-btn-lg {
+  padding: 1rem 2.5rem;
+  font-size: 1.125rem;
+}
+
+.booklet-btn-sm {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+/* BOOKLET Cards */
+.booklet-card {
+  background-color: var(--booklet-surface-white);
+  border-radius: var(--booklet-radius);
+  box-shadow: var(--booklet-shadow);
+  border: 1px solid var(--booklet-border);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.booklet-card-hover:hover {
+  box-shadow: var(--booklet-shadow-md);
+  transform: translateY(-2px);
+}
+
+.booklet-card-slate {
+  background-color: var(--booklet-slate-bg);
+  border-color: var(--booklet-slate-lighter);
+}
+
+/* BOOKLET Container */
+.booklet-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.booklet-container-narrow {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* BOOKLET Badges */
+.booklet-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.875rem;
+  border-radius: 100px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: var(--booklet-font-sans);
+}
+
+.booklet-badge-to-read {
+  background-color: rgba(66, 153, 225, 0.1);
+  color: var(--booklet-accent-blue);
+}
+
+.booklet-badge-read {
+  background-color: rgba(72, 187, 120, 0.1);
+  color: var(--booklet-accent-green);
+}

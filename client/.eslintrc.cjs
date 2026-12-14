@@ -11,5 +11,10 @@ module.exports = {
   ],
   parserOptions: {
     ecmaVersion: 'latest'
+  },
+  // ESLint 9 compatibility
+  languageOptions: {
+    ecmaVersion: 'latest',
+    sourceType: 'module'
   }
 }

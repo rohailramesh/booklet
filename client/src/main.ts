@@ -21,6 +21,9 @@ import router from './router'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 
+// Register service worker for image caching
+import { registerServiceWorker } from './utils/serviceWorker'
+
 const app = createApp(App)
 
 app.use(createPinia())
@@ -28,3 +31,8 @@ app.use(vuetify)
 app.use(router) // Router now handles auth restoration itself
 
 app.mount('#app')
+
+// Register service worker after app mounts
+if (import.meta.env.PROD) {
+  registerServiceWorker()
+}

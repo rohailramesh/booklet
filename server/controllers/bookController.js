@@ -6,7 +6,7 @@ const Book = require("../models/Book");
  */
 async function createBook(req, res) {
   const userId = req.user.id;
-  const { isbn, title, author, coverUrl, source } = req.body;
+  const { isbn, title, author, coverUrl, source, readingStatus } = req.body;
 
   if (!isbn || !title) {
     return res.status(422).json({ message: "ISBN and title are required" });
@@ -20,6 +20,7 @@ async function createBook(req, res) {
       author,
       coverUrl,
       source, // "scan" or "manual"
+      readingStatus, // "to-read" or "read" (defaults to "to-read")
     });
 
     return res.status(201).json(book);
@@ -68,6 +69,34 @@ async function getBookById(req, res) {
 }
 
 /**
+ * Update a book's reading status (only if it belongs to the user)
+ */
+async function updateBookStatus(req, res) {
+  const userId = req.user.id;
+  const { id } = req.params;
+  const { readingStatus } = req.body;
+
+  if (!readingStatus || !["to-read", "read"].includes(readingStatus)) {
+    return res.status(422).json({ message: "Invalid reading status" });
+  }
+
+  const book = await Book.findOneAndUpdate(
+    {
+      _id: id,
+      user: userId,
+    },
+    { readingStatus },
+    { new: true }
+  ).exec();
+
+  if (!book) {
+    return res.status(404).json({ message: "Book not found" });
+  }
+
+  return res.status(200).json(book);
+}
+
+/**
  * Delete a book (only if it belongs to the user)
  */
 async function deleteBook(req, res) {
@@ -90,5 +119,6 @@ module.exports = {
   createBook,
   getMyBooks,
   getBookById,
+  updateBookStatus,
   deleteBook,
 };
