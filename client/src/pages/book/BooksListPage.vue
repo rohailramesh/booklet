@@ -229,15 +229,18 @@ onMounted(async () => {
             </div>
 
             <div class="book-actions">
-              <select
-                :value="book.readingStatus || 'to-read'"
-                @change="updateStatus(book, ($event.target as HTMLSelectElement).value as 'to-read' | 'read')"
-                class="book-status-select"
-                :class="book.readingStatus"
-              >
-                <option value="to-read">To Read</option>
-                <option value="read">Read</option>
-              </select>
+              <div class="status-select-wrapper">
+                <select
+                  :value="book.readingStatus || 'to-read'"
+                  @change="updateStatus(book, ($event.target as HTMLSelectElement).value as 'to-read' | 'read')"
+                  class="book-status-select"
+                  :class="book.readingStatus"
+                >
+                  <option value="to-read">To Read</option>
+                  <option value="read">Read</option>
+                </select>
+                <i class="bi bi-chevron-down status-chevron"></i>
+              </div>
 
               <button 
                 @click="confirmDelete(book)" 
@@ -638,9 +641,15 @@ onMounted(async () => {
   margin-top: auto;
 }
 
-.book-status-select {
+/* Status Select Wrapper - Makes dropdown more obvious */
+.status-select-wrapper {
+  position: relative;
   flex: 1;
-  padding: 0.5rem 0.75rem;
+}
+
+.book-status-select {
+  width: 100%;
+  padding: 0.5rem 2rem 0.5rem 0.75rem; /* Extra padding for chevron */
   border: 1px solid var(--booklet-border);
   border-radius: 4px;
   background: var(--booklet-surface-white);
@@ -650,23 +659,52 @@ onMounted(async () => {
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
+  appearance: none; /* Remove default dropdown arrow */
+  -webkit-appearance: none;
+  -moz-appearance: none;
 }
 
 .book-status-select:hover {
   border-color: var(--booklet-border-dark);
+  background: var(--booklet-bg-page);
 }
 
 .book-status-select:focus {
   outline: none;
   border-color: var(--booklet-green);
   box-shadow: 0 0 0 2px rgba(92, 116, 87, 0.1);
+  background: var(--booklet-surface-white);
 }
 
+/* Status Colors */
 .book-status-select.to-read {
   color: var(--booklet-text-body);
 }
 
 .book-status-select.read {
+  color: var(--booklet-green);
+  font-weight: 600;
+}
+
+/* Chevron Icon */
+.status-chevron {
+  position: absolute;
+  right: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: var(--booklet-text-muted);
+  pointer-events: none; /* Allows clicks to pass through to select */
+  transition: all 0.2s ease;
+}
+
+.status-select-wrapper:hover .status-chevron {
+  color: var(--booklet-text-body);
+}
+
+/* Rotate chevron when select is focused/active */
+.book-status-select:focus ~ .status-chevron {
+  transform: translateY(-50%) rotate(180deg);
   color: var(--booklet-green);
 }
 
