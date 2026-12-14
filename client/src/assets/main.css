@@ -9,65 +9,76 @@
 
 /* BOOKLET Design System - CSS Variables */
 :root {
-  /* Color Palette - Premium Library Aesthetic */
-  /* Pale blue-grey background */
-  --booklet-bg-outer: #E8EEF2;
-  --booklet-bg-page: #F5F7FA;
+  /* Color Palette - Authentic Book & Reading Aesthetic */
+  /* Warm ivory / off-white backgrounds */
+  --booklet-bg-ivory: #FAF7F2;
+  --booklet-bg-beige: #F5F1E8;
+  --booklet-bg-page: #FEFDFB;
   
   /* Clean white surfaces */
   --booklet-surface-white: #FFFFFF;
-  --booklet-surface-off-white: #FAFBFC;
+  --booklet-surface-cream: #FBF9F4;
   
-  /* Muted slate-blue for cards and panels */
-  --booklet-slate: #6B7C93;
-  --booklet-slate-light: #8B9BAF;
-  --booklet-slate-lighter: #B8C4D4;
-  --booklet-slate-bg: #E5EAF1;
+  /* Botanical green - main brand accent */
+  --booklet-green: #5C7457;
+  --booklet-green-muted: #7A8F74;
+  --booklet-green-light: #A4B59F;
+  --booklet-green-bg: #EDF1EC;
   
-  /* Deep navy for buttons and accents */
-  --booklet-navy: #1E3A5F;
-  --booklet-navy-dark: #152940;
-  --booklet-navy-hover: #2A4A6E;
+  /* Deep forest green and charcoal for contrast */
+  --booklet-forest: #2D3E2B;
+  --booklet-charcoal: #2A2D2E;
+  --booklet-charcoal-soft: #3F4344;
   
-  /* Text colors */
-  --booklet-text-dark: #1A1F2E;
-  --booklet-text-body: #4A5568;
-  --booklet-text-muted: #718096;
-  --booklet-text-light: #A0AEC0;
+  /* Natural earthy tones */
+  --booklet-earth-brown: #8B7355;
+  --booklet-earth-terracotta: #B77B6A;
+  --booklet-earth-sage: #9BA896;
   
-  /* Borders and dividers */
-  --booklet-border: #E2E8F0;
-  --booklet-border-dark: #CBD5E0;
+  /* Text colors - warm and readable */
+  --booklet-text-dark: #2A2D2E;
+  --booklet-text-body: #4D4F50;
+  --booklet-text-muted: #6B6E70;
+  --booklet-text-light: #9A9C9E;
   
-  /* Accent colors */
-  --booklet-accent-green: #48BB78;
-  --booklet-accent-blue: #4299E1;
-  --booklet-accent-amber: #EDB95E;
-  --booklet-accent-red: #E57373;
+  /* Borders and dividers - subtle */
+  --booklet-border: #E8E4DD;
+  --booklet-border-dark: #D5CFC4;
+  
+  /* Legacy accent colors (for compatibility) */
+  --booklet-accent-green: #5C7457;
+  --booklet-accent-blue: #6B8291;
+  --booklet-accent-amber: #C9A56A;
+  --booklet-accent-red: #B77B6A;
   
   /* Typography */
   --booklet-font-serif: 'Lora', Georgia, serif;
   --booklet-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   
-  /* Spacing & Borders */
-  --booklet-radius: 16px;
-  --booklet-radius-md: 12px;
-  --booklet-radius-sm: 8px;
-  --booklet-radius-lg: 24px;
+  /* Spacing & Borders - softer, less rounded */
+  --booklet-radius: 8px;
+  --booklet-radius-md: 6px;
+  --booklet-radius-sm: 4px;
+  --booklet-radius-lg: 12px;
   
-  /* Shadows - subtle and refined */
-  --booklet-shadow-xs: 0 1px 2px rgba(30, 58, 95, 0.05);
-  --booklet-shadow-sm: 0 2px 4px rgba(30, 58, 95, 0.06);
-  --booklet-shadow: 0 4px 8px rgba(30, 58, 95, 0.08);
-  --booklet-shadow-md: 0 8px 16px rgba(30, 58, 95, 0.1);
-  --booklet-shadow-lg: 0 12px 24px rgba(30, 58, 95, 0.12);
+  /* Shadows - warm and soft */
+  --booklet-shadow-xs: 0 1px 2px rgba(42, 45, 46, 0.04);
+  --booklet-shadow-sm: 0 2px 4px rgba(42, 45, 46, 0.06);
+  --booklet-shadow: 0 4px 8px rgba(42, 45, 46, 0.08);
+  --booklet-shadow-md: 0 8px 16px rgba(42, 45, 46, 0.1);
+  --booklet-shadow-lg: 0 12px 24px rgba(42, 45, 46, 0.12);
+  
+  /* Legacy navy (keeping for button compatibility) */
+  --booklet-navy: #2D3E2B;
+  --booklet-navy-dark: #1F2A1E;
+  --booklet-navy-hover: #3D4E3B;
 }
 
 /* BOOKLET Base Styles */
 body {
   font-family: var(--booklet-font-sans);
   color: var(--booklet-text-body);
-  background-color: var(--booklet-bg-outer);
+  background-color: var(--booklet-bg-ivory);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
