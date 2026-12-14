@@ -150,11 +150,11 @@ const logout = async () => {
 
 .booklet-nav-brand i {
   font-size: 1.75rem;
-  color: var(--booklet-navy);
+  color: var(--booklet-green);
 }
 
 .booklet-nav-brand:hover {
-  color: var(--booklet-navy);
+  color: var(--booklet-green);
 }
 
 /* Desktop Menu */
@@ -181,8 +181,8 @@ const logout = async () => {
 }
 
 .booklet-nav-link.active {
-  color: var(--booklet-navy);
-  background-color: rgba(30, 58, 95, 0.08);
+  color: var(--booklet-green);
+  background-color: var(--booklet-green-bg);
   font-weight: 600;
 }
 
@@ -272,8 +272,8 @@ const logout = async () => {
 }
 
 .booklet-nav-mobile-link.active {
-  color: var(--booklet-navy);
-  background-color: rgba(30, 58, 95, 0.08);
+  color: var(--booklet-green);
+  background-color: var(--booklet-green-bg);
   font-weight: 600;
 }
 

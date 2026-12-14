@@ -68,12 +68,12 @@ const logOut = async () => {
                 <p class="field-value">{{ authStore.userDetail.email }}</p>
               </div>
 
-              <div class="profile-field">
-                <label class="field-label">Member Since</label>
-                <p class="field-value">
-                  {{ new Date(authStore.userDetail.createdAt || Date.now()).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) }}
-                </p>
-              </div>
+<!--              <div class="profile-field">-->
+<!--                <label class="field-label">Member Since</label>-->
+<!--                <p class="field-value">-->
+<!--                  {{ new Date(authStore.userDetail.createdAt || Date.now()).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) }}-->
+<!--                </p>-->
+<!--              </div>-->
             </div>
 
             <!-- Action Buttons -->

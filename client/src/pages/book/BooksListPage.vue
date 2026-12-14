@@ -64,52 +64,34 @@ onMounted(async () => {
 
 <template>
   <div class="booklet-library-page">
-    <!-- Hero Section -->
-    <section class="booklet-library-hero">
+    <!-- Page Introduction -->
+    <section class="library-introduction">
       <div class="booklet-container">
-        <div class="hero-content">
-          <div class="hero-text">
-            <h1 class="booklet-heading-xl">Your Personal Library</h1>
-            <p class="booklet-body-lg">Every book you've discovered, beautifully organized in one place</p>
+        <div class="intro-content">
+          <h1 class="intro-heading">Your little collection.</h1>
+          <p class="intro-description">
+            Every book has its place. Here's everything you've collected so far.
+          </p>
+          
+          <!-- Collection Summary -->
+          <div class="collection-summary" v-if="bookStore.books.length > 0">
+            <span class="summary-item">
+              <strong>{{ bookStore.books.length }}</strong> {{ bookStore.books.length === 1 ? 'book' : 'books' }}
+            </span>
+            <span class="summary-divider">·</span>
+            <span class="summary-item">
+              <strong>{{ bookStore.books.filter(b => b.readingStatus === 'read').length }}</strong> read
+            </span>
+            <span class="summary-divider">·</span>
+            <span class="summary-item">
+              <strong>{{ bookStore.books.filter(b => b.readingStatus === 'to-read').length }}</strong> waiting
+            </span>
           </div>
-          <router-link to="/books/add" class="booklet-btn booklet-btn-primary booklet-btn-lg">
-            <i class="bi bi-plus-circle me-2"></i>Add New Book
-          </router-link>
-        </div>
-      </div>
-    </section>
 
-    <!-- Statistics Section -->
-    <section class="booklet-library-stats" v-if="bookStore.books.length > 0">
-      <div class="booklet-container">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-icon">
-              <i class="bi bi-book"></i>
-            </div>
-            <div class="stat-content">
-              <div class="stat-value">{{ bookStore.books.length }}</div>
-              <div class="stat-label">Total Books</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon to-read">
-              <i class="bi bi-bookmark"></i>
-            </div>
-            <div class="stat-content">
-              <div class="stat-value">{{ bookStore.books.filter(b => b.readingStatus === 'to-read').length }}</div>
-              <div class="stat-label">To Read</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon read">
-              <i class="bi bi-check-circle"></i>
-            </div>
-            <div class="stat-content">
-              <div class="stat-value">{{ bookStore.books.filter(b => b.readingStatus === 'read').length }}</div>
-              <div class="stat-label">Already Read</div>
-            </div>
-          </div>
+          <router-link to="/books/add" class="add-book-link">
+            <i class="bi bi-plus-circle"></i>
+            <span>Add another book</span>
+          </router-link>
         </div>
       </div>
     </section>
@@ -117,32 +99,30 @@ onMounted(async () => {
     <!-- Main Content -->
     <section class="booklet-library-content">
       <div class="booklet-container">
-        <!-- Filter Controls -->
-        <div class="filter-controls" v-if="bookStore.books.length > 0">
-          <div class="filter-buttons">
-            <button 
-              @click="filterStatus = 'all'"
-              class="filter-btn"
-              :class="{ active: filterStatus === 'all' }"
-            >
-              All Books
-            </button>
-            <button 
-              @click="filterStatus = 'to-read'"
-              class="filter-btn"
-              :class="{ active: filterStatus === 'to-read' }"
-            >
-              <i class="bi bi-bookmark me-1"></i>To Read
-            </button>
-            <button 
-              @click="filterStatus = 'read'"
-              class="filter-btn"
-              :class="{ active: filterStatus === 'read' }"
-            >
-              <i class="bi bi-check-circle me-1"></i>Already Read
-            </button>
-          </div>
-        </div>
+        <!-- Collection Navigation -->
+        <nav class="collection-nav" v-if="bookStore.books.length > 0">
+          <button 
+            @click="filterStatus = 'all'"
+            class="nav-tab"
+            :class="{ active: filterStatus === 'all' }"
+          >
+            All Books
+          </button>
+          <button 
+            @click="filterStatus = 'to-read'"
+            class="nav-tab"
+            :class="{ active: filterStatus === 'to-read' }"
+          >
+            To Read
+          </button>
+          <button 
+            @click="filterStatus = 'read'"
+            class="nav-tab"
+            :class="{ active: filterStatus === 'read' }"
+          >
+            Already Read
+          </button>
+        </nav>
 
         <!-- Loading -->
         <div v-if="bookStore.loading" class="empty-state">
@@ -153,81 +133,67 @@ onMounted(async () => {
         </div>
 
         <!-- Empty State -->
-        <div v-else-if="bookStore.books.length === 0" class="empty-state">
-          <div class="empty-icon">
-            <i class="bi bi-book"></i>
-          </div>
-          <h3 class="booklet-heading-md mb-3">Your Library Awaits</h3>
-          <p class="booklet-body mb-4">
-            Every great collection starts with a single book. Add your first title to begin building your personal library.
+        <div v-else-if="bookStore.books.length === 0" class="empty-collection">
+          <h2 class="empty-heading">No books on this shelf just yet.</h2>
+          <p class="empty-text">
+            Your next favourite might be one scan away.
           </p>
-          <router-link to="/books/add" class="booklet-btn booklet-btn-primary booklet-btn-lg">
-            <i class="bi bi-plus-circle me-2"></i>Add Your First Book
+          <router-link to="/books/add" class="add-book-link primary">
+            <i class="bi bi-plus-circle"></i>
+            <span>Add your first book</span>
           </router-link>
         </div>
 
         <!-- Empty Filter State -->
-        <div v-else-if="filteredBooks.length === 0" class="empty-state">
-          <div class="empty-icon small">
-            <i class="bi bi-funnel"></i>
-          </div>
-          <h3 class="booklet-heading-md mb-3">No Books Found</h3>
-          <p class="booklet-body mb-4">
-            No books match your current filter selection.
+        <div v-else-if="filteredBooks.length === 0" class="empty-collection">
+          <h2 class="empty-heading">Nothing here yet.</h2>
+          <p class="empty-text">
+            Try a different section of your collection.
           </p>
-          <button @click="filterStatus = 'all'" class="booklet-btn booklet-btn-secondary">
-            Show All Books
+          <button @click="filterStatus = 'all'" class="add-book-link">
+            <i class="bi bi-grid"></i>
+            <span>Show all books</span>
           </button>
         </div>
 
         <!-- Books Grid -->
         <div v-else class="books-grid">
-          <div v-for="book in filteredBooks" :key="book._id" class="book-card-wrapper">
-            <div class="book-card">
-              <div class="book-cover-container">
-                <BookCover
-                  :isbn="book.isbn"
-                  :initial-url="book.coverUrl"
-                  :alt="book.title"
-                  width="100%"
-                  height="100%"
-                />
-                <div class="book-status-badge">
-                  <span v-if="book.readingStatus === 'to-read'" class="status-badge to-read">
-                    <i class="bi bi-bookmark me-1"></i>To Read
-                  </span>
-                  <span v-else class="status-badge read">
-                    <i class="bi bi-check-circle me-1"></i>Read
-                  </span>
-                </div>
-              </div>
-
-              <div class="book-info">
-                <h3 class="book-title">{{ book.title }}</h3>
-                <p class="book-author">{{ book.author || 'Unknown Author' }}</p>
-
-                <!-- Actions -->
-                <div class="book-actions">
-                  <select
-                    :value="book.readingStatus || 'to-read'"
-                    @change="updateStatus(book, ($event.target as HTMLSelectElement).value as 'to-read' | 'read')"
-                    class="book-status-select"
-                  >
-                    <option value="to-read">To Read</option>
-                    <option value="read">Already Read</option>
-                  </select>
-
-                  <button 
-                    @click="confirmDelete(book)" 
-                    class="book-remove-btn"
-                    title="Remove book"
-                  >
-                    <i class="bi bi-trash"></i>
-                  </button>
-                </div>
-              </div>
+          <article v-for="book in filteredBooks" :key="book._id" class="book-item">
+            <div class="book-cover">
+              <BookCover
+                :isbn="book.isbn"
+                :initial-url="book.coverUrl"
+                :alt="book.title"
+                width="100%"
+                height="100%"
+              />
             </div>
-          </div>
+
+            <div class="book-details">
+              <h3 class="book-title">{{ book.title }}</h3>
+              <p class="book-author">{{ book.author || 'Unknown Author' }}</p>
+            </div>
+
+            <div class="book-actions">
+              <select
+                :value="book.readingStatus || 'to-read'"
+                @change="updateStatus(book, ($event.target as HTMLSelectElement).value as 'to-read' | 'read')"
+                class="book-status-select"
+                :class="book.readingStatus"
+              >
+                <option value="to-read">To Read</option>
+                <option value="read">Read</option>
+              </select>
+
+              <button 
+                @click="confirmDelete(book)" 
+                class="book-remove-btn"
+                title="Remove from collection"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -302,248 +268,225 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-/* BOOKLET Library Page */
+/* ==========================================
+   BOOKLET LIBRARY - EDITORIAL BOOKSHELF
+   ========================================== */
+
 .booklet-library-page {
   min-height: 100vh;
-  background-color: var(--booklet-bg-outer);
+  background: var(--booklet-bg-ivory);
 }
 
-/* Hero Section */
-.booklet-library-hero {
-  background: linear-gradient(135deg, var(--booklet-slate-bg) 0%, var(--booklet-bg-page) 100%);
+/* ==========================================
+   LIBRARY INTRODUCTION
+   ========================================== */
+
+.library-introduction {
   padding: 4rem 0 3rem;
+  background: var(--booklet-surface-white);
   border-bottom: 1px solid var(--booklet-border);
 }
 
-.hero-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 2rem;
-  flex-wrap: wrap;
+.intro-content {
+  max-width: 760px;
 }
 
-.hero-text h1 {
-  margin-bottom: 0.75rem;
-}
-
-/* Statistics Section */
-.booklet-library-stats {
-  background-color: var(--booklet-surface-white);
-  padding: 3rem 0;
-  border-bottom: 1px solid var(--booklet-border);
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.stat-card {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 1.75rem;
-  background-color: var(--booklet-bg-page);
-  border-radius: var(--booklet-radius);
-  border: 1px solid var(--booklet-border);
-}
-
-.stat-icon {
-  width: 64px;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--booklet-navy);
-  color: white;
-  border-radius: 50%;
-  font-size: 1.75rem;
-  flex-shrink: 0;
-}
-
-.stat-icon.to-read {
-  background-color: var(--booklet-accent-blue);
-}
-
-.stat-icon.read {
-  background-color: var(--booklet-accent-green);
-}
-
-.stat-content {
-  flex: 1;
-}
-
-.stat-value {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--booklet-text-dark);
-  line-height: 1;
-  margin-bottom: 0.375rem;
-  font-family: var(--booklet-font-sans);
-}
-
-.stat-label {
-  font-size: 0.875rem;
-  color: var(--booklet-text-muted);
+.intro-heading {
+  font-family: var(--booklet-font-serif);
+  font-size: 2.5rem;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: var(--booklet-text-dark);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.015em;
 }
 
-/* Main Content */
+.intro-description {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--booklet-text-body);
+  margin-bottom: 1.5rem;
+}
+
+/* Collection Summary - Inline Typography */
+.collection-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--booklet-text-muted);
+  margin-bottom: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--booklet-border);
+  border-bottom: 1px solid var(--booklet-border);
+}
+
+.summary-item strong {
+  color: var(--booklet-text-dark);
+  font-weight: 600;
+}
+
+.summary-divider {
+  color: var(--booklet-border-dark);
+}
+
+/* Add Book Link */
+.add-book-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  background: transparent;
+  color: var(--booklet-green);
+  border: 1px solid var(--booklet-green);
+  border-radius: 4px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-family: var(--booklet-font-sans);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.add-book-link:hover {
+  background: var(--booklet-green);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.add-book-link.primary {
+  background: var(--booklet-green);
+  color: white;
+}
+
+.add-book-link.primary:hover {
+  background: var(--booklet-forest);
+  border-color: var(--booklet-forest);
+}
+
+/* ==========================================
+   MAIN CONTENT
+   ========================================== */
+
 .booklet-library-content {
-  background-color: var(--booklet-bg-outer);
+  background: var(--booklet-bg-ivory);
   padding: 3rem 0 5rem;
 }
 
-/* Filter Controls */
-.filter-controls {
-  margin-bottom: 2.5rem;
-}
-
-.filter-buttons {
+/* Collection Navigation Tabs */
+.collection-nav {
   display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+  gap: 0;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--booklet-border);
 }
 
-.filter-btn {
-  padding: 0.625rem 1.5rem;
-  border-radius: 100px;
-  border: 1px solid var(--booklet-border);
-  background-color: var(--booklet-surface-white);
-  color: var(--booklet-text-body);
-  font-weight: 500;
+.nav-tab {
+  padding: 0.875rem 1.75rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--booklet-text-muted);
   font-size: 0.9375rem;
+  font-weight: 500;
+  font-family: var(--booklet-font-sans);
   cursor: pointer;
   transition: all 0.2s ease;
-  font-family: var(--booklet-font-sans);
-  display: flex;
-  align-items: center;
+  position: relative;
+  margin-bottom: -1px;
 }
 
-.filter-btn:hover {
-  border-color: var(--booklet-navy);
-  color: var(--booklet-navy);
-  background-color: var(--booklet-surface-white);
+.nav-tab:hover {
+  color: var(--booklet-text-dark);
 }
 
-.filter-btn.active {
-  background-color: var(--booklet-navy);
-  color: white;
-  border-color: var(--booklet-navy);
+.nav-tab.active {
+  color: var(--booklet-green);
+  border-bottom-color: var(--booklet-green);
 }
 
-/* Empty State */
+/* Loading State */
 .empty-state {
   text-align: center;
   padding: 5rem 2rem;
+  color: var(--booklet-text-muted);
 }
 
-.empty-icon {
-  width: 120px;
-  height: 120px;
-  margin: 0 auto 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--booklet-slate-bg);
-  border-radius: 50%;
-  color: var(--booklet-slate);
+/* Empty Collection */
+.empty-collection {
+  text-align: center;
+  padding: 6rem 2rem;
+  max-width: 540px;
+  margin: 0 auto;
 }
 
-.empty-icon i {
-  font-size: 3.5rem;
+.empty-heading {
+  font-family: var(--booklet-font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--booklet-text-dark);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
 }
 
-.empty-icon.small {
-  width: 100px;
-  height: 100px;
+.empty-text {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--booklet-text-body);
+  margin-bottom: 2rem;
 }
 
-.empty-icon.small i {
-  font-size: 2.75rem;
-}
+/* ==========================================
+   BOOKS GRID - EDITORIAL BOOKSHELF
+   ========================================== */
 
-/* Books Grid */
 .books-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 2rem 1.5rem;
 }
 
-.book-card {
-  background-color: var(--booklet-surface-white);
-  border-radius: var(--booklet-radius);
-  overflow: hidden;
-  border: 1px solid var(--booklet-border);
-  transition: all 0.2s ease;
-  height: 100%;
+.book-item {
   display: flex;
   flex-direction: column;
-  box-shadow: var(--booklet-shadow);
+  transition: transform 0.2s ease;
 }
 
-.book-card:hover {
-  box-shadow: var(--booklet-shadow-md);
+.book-item:hover {
   transform: translateY(-4px);
 }
 
-.book-cover-container {
-  position: relative;
+/* Book Cover - The Star */
+.book-cover {
   width: 100%;
   aspect-ratio: 2/3;
-  background-color: var(--booklet-bg-page);
+  margin-bottom: 1rem;
+  border-radius: 2px;
   overflow: hidden;
+  box-shadow: 
+    0 2px 8px rgba(42, 45, 46, 0.12),
+    0 0 0 1px rgba(42, 45, 46, 0.06);
+  transition: box-shadow 0.2s ease;
 }
 
-.book-status-badge {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  z-index: 1;
+.book-item:hover .book-cover {
+  box-shadow: 
+    0 4px 16px rgba(42, 45, 46, 0.16),
+    0 0 0 1px rgba(42, 45, 46, 0.08);
 }
 
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 0.875rem;
-  border-radius: 100px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  font-family: var(--booklet-font-sans);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-.status-badge.to-read {
-  background-color: rgba(66, 153, 225, 0.95);
-  color: white;
-}
-
-.status-badge.read {
-  background-color: rgba(72, 187, 120, 0.95);
-  color: white;
-}
-
-.book-info {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+/* Book Details */
+.book-details {
+  margin-bottom: 0.75rem;
 }
 
 .book-title {
   font-family: var(--booklet-font-serif);
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--booklet-text-dark);
   line-height: 1.4;
-  margin-bottom: 0.5rem;
+  color: var(--booklet-text-dark);
+  margin-bottom: 0.25rem;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -551,16 +494,16 @@ onMounted(async () => {
 }
 
 .book-author {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
   color: var(--booklet-text-muted);
-  margin-bottom: 1rem;
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  flex: 1;
 }
 
+/* Book Actions */
 .book-actions {
   display: flex;
   gap: 0.5rem;
@@ -571,11 +514,12 @@ onMounted(async () => {
   flex: 1;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--booklet-border);
-  border-radius: var(--booklet-radius-sm);
-  background-color: var(--booklet-surface-white);
+  border-radius: 4px;
+  background: var(--booklet-surface-white);
   color: var(--booklet-text-body);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-family: var(--booklet-font-sans);
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -586,28 +530,37 @@ onMounted(async () => {
 
 .book-status-select:focus {
   outline: none;
-  border-color: var(--booklet-navy);
-  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+  border-color: var(--booklet-green);
+  box-shadow: 0 0 0 2px rgba(92, 116, 87, 0.1);
+}
+
+.book-status-select.to-read {
+  color: var(--booklet-text-body);
+}
+
+.book-status-select.read {
+  color: var(--booklet-green);
 }
 
 .book-remove-btn {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--booklet-border);
-  border-radius: var(--booklet-radius-sm);
-  background-color: var(--booklet-surface-white);
+  border-radius: 4px;
+  background: var(--booklet-surface-white);
   color: var(--booklet-text-muted);
   cursor: pointer;
   transition: all 0.2s ease;
   flex-shrink: 0;
+  font-size: 0.75rem;
 }
 
 .book-remove-btn:hover {
-  background-color: var(--booklet-accent-red);
-  border-color: var(--booklet-accent-red);
+  background: var(--booklet-text-muted);
+  border-color: var(--booklet-text-muted);
   color: white;
 }
 
@@ -620,61 +573,82 @@ onMounted(async () => {
   z-index: 1050;
 }
 
-/* Responsive */
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
 @media (max-width: 768px) {
-  .booklet-library-hero {
-    padding: 3rem 0 2rem;
+  .library-introduction {
+    padding: 3rem 0 2.5rem;
   }
 
-  .hero-content {
-    flex-direction: column;
-    align-items: flex-start;
+  .intro-heading {
+    font-size: 2rem;
   }
 
-  .booklet-library-stats {
-    padding: 2rem 0;
+  .collection-summary {
+    flex-wrap: wrap;
   }
 
-  .stats-grid {
-    gap: 1rem;
+  .collection-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-bottom: 1px solid var(--booklet-border);
   }
 
-  .stat-card {
-    padding: 1.25rem;
-  }
-
-  .stat-icon {
-    width: 52px;
-    height: 52px;
-    font-size: 1.5rem;
-  }
-
-  .stat-value {
-    font-size: 1.75rem;
+  .nav-tab {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    font-size: 0.875rem;
   }
 
   .books-grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1.5rem 1rem;
   }
 
   .booklet-library-content {
-    padding: 2rem 0 3rem;
+    padding: 2.5rem 0 4rem;
   }
 }
 
 @media (max-width: 480px) {
-  .books-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+  .library-introduction {
+    padding: 2.5rem 0 2rem;
   }
 
-  .book-title {
+  .intro-heading {
+    font-size: 1.75rem;
+  }
+
+  .intro-description {
     font-size: 1rem;
   }
 
-  .book-info {
-    padding: 1rem;
+  .collection-summary {
+    font-size: 0.875rem;
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 1rem;
+  }
+
+  .book-title {
+    font-size: 0.9375rem;
+  }
+
+  .book-author {
+    font-size: 0.8125rem;
+  }
+
+  .empty-heading {
+    font-size: 1.5rem;
+  }
+
+  .empty-text {
+    font-size: 1rem;
   }
 }
 </style>
