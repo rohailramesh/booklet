@@ -76,9 +76,9 @@ onMounted(() => {
 
 <template>
   <div class="booklet-home-page">
-    <!-- Hero Section - Immersive Editorial -->
+    <!-- Hero Section - Visual First -->
     <section class="booklet-hero" :class="{ 'hero-visible': heroVisible }">
-      <!-- Atmospheric background imagery -->
+      <!-- Atmospheric background -->
       <div class="hero-background-layer">
         <div class="hero-bg-image"></div>
         <div class="hero-bg-overlay"></div>
@@ -88,16 +88,14 @@ onMounted(() => {
         <div class="hero-layout">
           <!-- Left: Editorial Content -->
           <div class="hero-content fade-in-up" style="--delay: 0s">
-            <div class="hero-eyebrow"><h2>BOOKLET</h2></div>
-            
             <h1 class="hero-headline">
-              <span class="headline-primary">See it.</span>
+              <span class="headline-line">See it.</span>
               <span class="headline-emphasis">Scan it.</span>
-              <span class="headline-secondary">Save it.</span>
+              <span class="headline-line">Save it.</span>
             </h1>
             
             <p class="hero-description">
-              Your personal little library. Keep track of what you've read, discover what comes next and give every book its own place.
+              Your personal little library.
             </p>
 
             <div class="hero-cta">
@@ -120,16 +118,9 @@ onMounted(() => {
             </div>
           </div>
 
-          <!-- Right: Integrated Visual Composition -->
-          <div class="hero-visual fade-in-up" style="--delay: 0.1s">
-            <!-- Book stack visual element -->
-            <div class="hero-books-stack">
-              <div class="book-visual book-1"></div>
-              <div class="book-visual book-2"></div>
-              <div class="book-visual book-3"></div>
-            </div>
-
-            <!-- Phone interface - realistic integration -->
+          <!-- Right: Product Preview -->
+          <div class="hero-visual fade-in-up" style="--delay: 0.15s">
+            <!-- Phone interface -->
             <div class="hero-phone-wrapper">
               <div class="phone-interface">
                 <div class="phone-screen">
@@ -161,7 +152,7 @@ onMounted(() => {
                         <div class="book-result-title">{{ currentBook.title }}</div>
                         <div class="book-result-status">
                           <span class="status-check">✓</span>
-                          <span>Added to library</span>
+                          <span>Added</span>
                         </div>
                       </div>
                     </div>
@@ -169,8 +160,6 @@ onMounted(() => {
                 </div>
               </div>
             </div>
-
-
           </div>
         </div>
       </div>
@@ -196,139 +185,133 @@ onMounted(() => {
 <!--      </div>-->
 <!--    </section>-->
 
-    <!-- How It Works - Visual Storytelling -->
+    <!-- How It Works - Visual Journey -->
     <section class="booklet-how-it-works">
       <div class="booklet-container">
-        <div class="workflow-intro">
-          <h2 class="workflow-heading">Adding books shouldn't feel like homework.</h2>
-          <p class="workflow-subheading">
-            Three simple steps. No spreadsheets, no endless typing, no remembering which shelf you put that book on.
-          </p>
-        </div>
-
         <!-- Visual journey layout -->
         <div class="workflow-journey">
           <!-- Step 1 - Scan -->
-          <div class="workflow-step step-scan">
+          <div class="workflow-step">
             <div class="step-visual">
-              <div class="visual-icon scan-icon">
-                <i class="bi bi-upc-scan"></i>
+              <div class="visual-preview">
+                <div class="preview-barcode">
+                  <div class="barcode-line" v-for="i in 8" :key="i"></div>
+                </div>
               </div>
             </div>
             <div class="step-content">
-              <div class="step-label">Step 01</div>
               <h3 class="step-title">Scan it</h3>
-              <p class="step-description">
-                Point your camera at the ISBN barcode and let BOOKLET do the boring bit.
-              </p>
+              <p class="step-description">Point your camera at the barcode.</p>
             </div>
           </div>
+
+          <div class="workflow-connector">→</div>
 
           <!-- Step 2 - Add -->
-          <div class="workflow-step step-add">
+          <div class="workflow-step">
             <div class="step-visual">
-              <div class="visual-icon add-icon">
-                <i class="bi bi-plus-circle"></i>
+              <div class="visual-preview">
+                <div class="preview-book">
+                  <div class="book-mini" :style="{ backgroundColor: '#6B7C6E' }"></div>
+                  <div class="book-details-mini">
+                    <div class="detail-line"></div>
+                    <div class="detail-line short"></div>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="step-content">
-              <div class="step-label">Step 02</div>
               <h3 class="step-title">Add it</h3>
-              <p class="step-description">
-                The book's title, author and cover are retrieved automatically. Your collection starts taking shape.
-              </p>
+              <p class="step-description">Details retrieved automatically.</p>
             </div>
           </div>
 
+          <div class="workflow-connector">→</div>
+
           <!-- Step 3 - Track -->
-          <div class="workflow-step step-track">
+          <div class="workflow-step">
             <div class="step-visual">
-              <div class="visual-icon track-icon">
-                <i class="bi bi-bookmark-check"></i>
+              <div class="visual-preview">
+                <div class="preview-collection">
+                  <div class="collection-book" v-for="i in 6" :key="i" 
+                    :style="{ backgroundColor: ['#8B7355', '#6B7C6E', '#B77B6A', '#849384', '#A68A6F', '#C99584'][i-1] }">
+                  </div>
+                </div>
               </div>
             </div>
             <div class="step-content">
-              <div class="step-label">Step 03</div>
               <h3 class="step-title">Keep track</h3>
-              <p class="step-description">
-                Mark books as To Read or Already Read. Finally, a place for that ever-growing reading list.
-              </p>
+              <p class="step-description">Your collection grows.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Features - Asymmetric Editorial Grid -->
-    <section class="booklet-features">
+    <!-- Library Preview -->
+    <section class="booklet-library-preview">
       <div class="booklet-container">
-        <div class="features-header">
-          <h2 class="features-heading">Everything your little library needs.</h2>
-          <p class="features-subheading">
-            Nothing complicated. Just the things that make keeping a personal library enjoyable.
-          </p>
-        </div>
-
-        <!-- Asymmetric feature layout -->
-        <div class="features-layout">
-          <!-- Primary feature - Barcode Scanning (large) -->
-          <div class="feature-primary">
-            <div class="feature-visual">
-              <div class="visual-preview scan-preview">
-                <i class="bi bi-upc-scan"></i>
-              </div>
-            </div>
-            <div class="feature-content">
-              <h3 class="feature-title-large">Barcode Scanning</h3>
-              <p class="feature-description">
-                Point, scan, done. Quickly identify any book using its ISBN barcode.
-              </p>
-            </div>
-          </div>
-
-          <!-- Secondary features grid -->
-          <div class="features-secondary">
-            <div class="feature-compact">
-              <i class="bi bi-info-circle feature-icon-sm"></i>
-              <h4 class="feature-title-sm">Automatic Details</h4>
-              <p class="feature-text-sm">
-                Titles, authors and covers retrieved instantly.
-              </p>
-            </div>
-
-            <div class="feature-compact">
-              <i class="bi bi-collection feature-icon-sm"></i>
-              <h4 class="feature-title-sm">Personal Collection</h4>
-              <p class="feature-text-sm">
-                All your books organised in one place.
-              </p>
-            </div>
-
-            <div class="feature-compact">
-              <i class="bi bi-bookmark feature-icon-sm"></i>
-              <h4 class="feature-title-sm">Reading Status</h4>
-              <p class="feature-text-sm">
-                Track what you've read and what's waiting.
-              </p>
-            </div>
-          </div>
-
-          <!-- Tertiary features - minimal -->
-          <div class="features-tertiary">
-            <div class="feature-minimal">
+        <h2 class="preview-heading">Your personal library</h2>
+        
+        <!-- Mock Collection Display -->
+        <div class="mock-library">
+          <div class="library-controls">
+            <div class="control-item">
               <i class="bi bi-search"></i>
-              <div>
-                <h5 class="feature-title-xs">Search Your Library</h5>
-                <p class="feature-text-xs">Find any book instantly</p>
+              <span>Search</span>
+            </div>
+            <div class="control-item active">
+              <span>All Books</span>
+            </div>
+            <div class="control-item">
+              <span>To Read</span>
+            </div>
+            <div class="control-item">
+              <span>Read</span>
+            </div>
+          </div>
+
+          <div class="book-grid-preview">
+            <!-- Show 4 sample books with titles on desktop/tablet -->
+            <div class="book-preview book-preview-desktop" v-for="(book, i) in sampleBooks" :key="i">
+              <div class="book-cover-preview" :style="{ backgroundColor: book.color }">
+                <div class="cover-spine"></div>
+              </div>
+              <div class="book-preview-info">
+                <div class="book-preview-title">{{ book.title }}</div>
+                <div class="book-preview-status">
+                  <i class="bi bi-bookmark-fill"></i>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Additional 4 books (desktop/tablet only) -->
+            <div class="book-preview book-preview-desktop" v-for="i in 4" :key="'extra-' + i">
+              <div class="book-cover-preview" :style="{ backgroundColor: ['#A68A6F', '#849384', '#C99584', '#8B7355'][i-1] }">
+                <div class="cover-spine"></div>
               </div>
             </div>
 
-            <div class="feature-minimal">
-              <i class="bi bi-keyboard"></i>
-              <div>
-                <h5 class="feature-title-xs">Manual ISBN Entry</h5>
-                <p class="feature-text-xs">Add books when scanning isn't available</p>
+            <!-- Mobile: Show only 6 books without titles -->
+            <div class="book-preview book-preview-mobile" v-for="i in 6" :key="'mobile-' + i">
+              <div class="book-cover-preview" :style="{ backgroundColor: ['#4299E1', '#48BB78', '#EDB95E', '#E57373', '#A68A6F', '#849384'][i-1] }">
+                <div class="cover-spine"></div>
               </div>
+            </div>
+          </div>
+
+          <div class="library-features">
+            <div class="feature-label">
+              <i class="bi bi-upc-scan"></i>
+              <span>Barcode scanning</span>
+            </div>
+            <div class="feature-label">
+              <i class="bi bi-info-circle"></i>
+              <span>Automatic details</span>
+            </div>
+            <div class="feature-label">
+              <i class="bi bi-bookmark"></i>
+              <span>Reading status</span>
             </div>
           </div>
         </div>
@@ -374,49 +357,31 @@ onMounted(() => {
 <!--      </div>-->
 <!--    </section>-->
 
-    <!-- Final CTA - Editorial Closing -->
+    <!-- Final CTA -->
     <section class="booklet-final-cta">
-      <!-- Subtle background texture -->
       <div class="cta-texture"></div>
       
       <div class="booklet-container">
-        <div class="final-cta-layout">
-          <div class="cta-content">
-            <h2 class="cta-headline">
-              <span class="cta-line">Your next</span>
-              <span class="cta-emphasis">favourite book</span>
-              <span class="cta-line">deserves a place here.</span>
-            </h2>
-            <p class="cta-subtitle">
-              Start building a collection that feels like yours. One book at a time.
-            </p>
-            
-            <div class="cta-action">
-              <router-link
-                v-if="!authStore.isAuthenticated"
-                to="/signup"
-                class="cta-button-final"
-              >
-                <span class="button-text">Build your library</span>
-                <span class="button-arrow">→</span>
-              </router-link>
-              <router-link
-                v-else
-                to="/books/add"
-                class="cta-button-final"
-              >
-                <span class="button-text">Add your first book</span>
-                <span class="button-arrow">→</span>
-              </router-link>
-            </div>
-          </div>
-
-          <!-- Decorative book element -->
-          <div class="cta-visual">
-            <div class="cta-book-stack">
-              <div class="cta-book"></div>
-            </div>
-          </div>
+        <div class="final-cta-content">
+          <h2 class="cta-headline">Start your collection</h2>
+          <p class="cta-subtitle">Every book deserves a home.</p>
+          
+          <router-link
+            v-if="!authStore.isAuthenticated"
+            to="/signup"
+            class="cta-button-final"
+          >
+            <span class="button-text">Get started</span>
+            <span class="button-arrow">→</span>
+          </router-link>
+          <router-link
+            v-else
+            to="/books/add"
+            class="cta-button-final"
+          >
+            <span class="button-text">Add a book</span>
+            <span class="button-arrow">→</span>
+          </router-link>
         </div>
       </div>
     </section>
@@ -425,13 +390,11 @@ onMounted(() => {
     <footer class="booklet-footer">
       <div class="booklet-container">
         <div class="footer-content">
-          <div class="footer-brand">
-            <div class="footer-wordmark">BOOKLET</div>
-            <p class="footer-tagline">A little home for your personal book collection.</p>
-          </div>
+          <img src="/booklet-logo.png" alt="BOOKLET" class="footer-logo" />
+          <p class="footer-tagline">A little home for your books.</p>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2027 BOOKLET. Built with care for book lovers.</p>
+          <p>&copy; 2027 BOOKLET</p>
         </div>
       </div>
     </footer>
@@ -440,27 +403,27 @@ onMounted(() => {
 
 <style scoped>
 /* ==========================================
-   BOOKLET HOME PAGE - MODERN & DYNAMIC
+   BOOKLET HOME PAGE - EDITORIAL BOOKSHOP
    ========================================== */
 
 .booklet-home-page {
   min-height: 100vh;
-  background-color: var(--booklet-bg-ivory);
+  background: var(--booklet-bg-ivory);
   overflow-x: hidden;
 }
 
 /* ==========================================
-   HERO SECTION - IMMERSIVE EDITORIAL
+   HERO SECTION - VISUAL FIRST
    ========================================== */
 
 .booklet-hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 85vh;
   display: flex;
   align-items: center;
+  padding: 8rem 0 6rem;
+  border-bottom: 1px solid var(--booklet-border);
   overflow: hidden;
-  background: var(--booklet-bg-ivory);
-  padding: 6rem 0;
 }
 
 /* Atmospheric background layer */
@@ -487,60 +450,44 @@ onMounted(() => {
   position: absolute;
   inset: 0;
   background: 
-    linear-gradient(135deg, rgba(250, 247, 242, 0.90) 0%, rgba(245, 241, 232, 0.86) 50%, rgba(250, 247, 242, 0.83) 100%);
+    linear-gradient(to bottom, 
+      rgba(255, 255, 255, 0.82) 0%, 
+      rgba(250, 247, 242, 0.85) 50%, 
+      rgba(250, 247, 242, 0.88) 100%);
 }
 
-/* Hero container */
 .hero-container {
   position: relative;
   z-index: 10;
 }
 
-/* Hero layout - asymmetric split */
+/* Hero layout */
 .hero-layout {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 4rem;
-  align-items: stretch;
-  min-height: 600px;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
 }
 
 /* Editorial content */
 .hero-content {
-  position: relative;
-  z-index: 20;
-  padding: 2.5rem;
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 8px 32px rgba(42, 45, 46, 0.08);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  height: 100%;
+  gap: 2rem;
 }
 
-.hero-eyebrow {
-  font-family: var(--booklet-font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: var(--booklet-green);
-  text-transform: uppercase;
-  margin-bottom: 2.5rem;
-  opacity: 0.8;
+.hero-logo {
+  width: 120px;
+  height: auto;
+  margin-bottom: 1rem;
 }
 
-/* Large expressive headline */
 .hero-headline {
   font-family: var(--booklet-font-serif);
-  font-size: 4.5rem;
+  font-size: 4rem;
   font-weight: 400;
-  line-height: 1.1;
-  margin-bottom: 2rem;
-  letter-spacing: -0.025em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--booklet-text-dark);
 }
 
@@ -548,11 +495,10 @@ onMounted(() => {
   display: block;
 }
 
-.headline-primary {
-  font-size: 0.65em;
+.headline-line {
+  font-size: 0.6em;
   font-weight: 400;
   color: var(--booklet-text-body);
-  margin-bottom: 0.1em;
 }
 
 .headline-emphasis {
@@ -560,21 +506,14 @@ onMounted(() => {
   font-weight: 500;
   font-style: italic;
   color: var(--booklet-text-dark);
-  margin-bottom: 0.05em;
-}
-
-.headline-secondary {
-  font-size: 0.65em;
-  font-weight: 400;
-  color: var(--booklet-text-body);
+  margin: 0.1em 0;
 }
 
 .hero-description {
-  font-size: 1.0625rem;
-  line-height: 1.7;
+  font-size: 1.125rem;
+  line-height: 1.6;
   color: var(--booklet-text-body);
-  margin-bottom: 3rem;
-  max-width: 460px;
+  max-width: 400px;
 }
 
 /* Fade in up animation */
@@ -639,85 +578,28 @@ onMounted(() => {
   transform: translateX(3px);
 }
 
-/* Hero Visual - Layered composition */
+/* Hero Visual */
 .hero-visual {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
-  min-height: 600px;
-  z-index: 15;
 }
 
-/* Book stack - visual depth */
-.hero-books-stack {
-  position: absolute;
-  left: -40px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1;
-}
-
-
-.book-visual {
-  width: 180px;
-  height: 240px;
-  background: linear-gradient(135deg, var(--booklet-earth-brown) 0%, var(--booklet-earth-terracotta) 100%);
-  border-radius: 2px;
-  box-shadow: 
-    inset -2px 0 0 rgba(0, 0, 0, 0.15),
-    0 8px 24px rgba(42, 45, 46, 0.15);
-  position: absolute;
-  opacity: 0;
-  animation: bookReveal 0.8s ease-out forwards;
-}
-
-.book-1 {
-  transform: rotate(-8deg) translateX(0);
-  background: linear-gradient(135deg, #8B7355 0%, #A68A6F 100%);
-  animation-delay: 0.3s;
-}
-
-.book-2 {
-  transform: rotate(-3deg) translateX(15px);
-  background: linear-gradient(135deg, #6B7C6E 0%, #849384 100%);
-  animation-delay: 0.5s;
-}
-
-.book-3 {
-  transform: rotate(2deg) translateX(30px);
-  background: linear-gradient(135deg, #B77B6A 0%, #C99584 100%);
-  animation-delay: 0.7s;
-}
-
-@keyframes bookReveal {
-  from {
-    opacity: 0;
-    transform: translateY(20px) rotate(0deg);
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Phone wrapper - realistic integration */
 .hero-phone-wrapper {
   position: relative;
-  z-index: 3;
-  transform: translateX(-20px);
 }
 
-/* Phone Interface - Realistic & Minimal */
+/* Phone Interface */
 .phone-interface {
   position: relative;
-  width: 280px;
-  height: 580px;
+  width: 300px;
+  height: 620px;
   transition: transform 0.3s ease;
 }
 
-.hero-visual:hover .phone-interface {
-  transform: translateY(-4px);
+.phone-interface:hover {
+  transform: translateY(-6px);
 }
 
 .phone-screen {
@@ -1030,302 +912,297 @@ onMounted(() => {
 }
 
 /* ==========================================
-   HOW IT WORKS - VISUAL STORYTELLING
+   HOW IT WORKS - VISUAL JOURNEY
    ========================================== */
 
 .booklet-how-it-works {
-  background-color: var(--booklet-surface-white);
-  padding: 7rem 0;
+  background: var(--booklet-bg-ivory);
+  padding: 6rem 0;
   border-top: 1px solid var(--booklet-border);
-  position: relative;
 }
 
-.workflow-intro {
-  max-width: 800px;
-  margin: 0 auto 5rem;
-  text-align: center;
-}
-
-.workflow-heading {
-  font-family: var(--booklet-font-serif);
-  font-size: 2.75rem;
-  font-weight: 400;
-  line-height: 1.25;
-  color: var(--booklet-text-dark);
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.015em;
-}
-
-.workflow-subheading {
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  color: var(--booklet-text-body);
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-/* Connected visual journey */
 .workflow-journey {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr auto 1fr auto 1fr;
   gap: 2rem;
   max-width: 1100px;
   margin: 0 auto;
-  position: relative;
+  align-items: center;
 }
 
 .workflow-step {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  gap: 1.5rem;
 }
 
-/* Step visual with icons */
-.step-visual {
-  position: relative;
-  margin-bottom: 2rem;
-}
-
-.visual-icon {
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--booklet-green-bg);
-  border-radius: 50%;
-  color: var(--booklet-green);
+.workflow-connector {
   font-size: 2rem;
-  position: relative;
-  z-index: 2;
-  transition: all 0.3s ease;
-}
-
-.workflow-step:hover .visual-icon {
-  background: var(--booklet-green);
-  color: white;
-  transform: scale(1.08);
-}
-
-
-
-
-
-/* Step content */
-.step-content {
-  max-width: 300px;
-}
-
-.step-label {
-  font-family: var(--booklet-font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
   color: var(--booklet-green);
-  text-transform: uppercase;
-  margin-bottom: 0.75rem;
+  opacity: 0.3;
 }
 
-.step-title {
-  font-family: var(--booklet-font-serif);
-  font-size: 1.75rem;
-  font-weight: 500;
-  color: var(--booklet-text-dark);
-  margin-bottom: 1rem;
-  line-height: 1.3;
-}
-
-.step-description {
-  font-size: 0.9375rem;
-  line-height: 1.65;
-  color: var(--booklet-text-body);
-}
-
-/* ==========================================
-   FEATURES - ASYMMETRIC EDITORIAL GRID
-   ========================================== */
-
-.booklet-features {
-  background-color: var(--booklet-bg-beige);
-  padding: 7rem 0 8rem;
-  border-top: 1px solid var(--booklet-border);
-}
-
-.features-header {
-  max-width: 700px;
-  margin: 0 0 5rem 0;
-}
-
-.features-heading {
-  font-family: var(--booklet-font-serif);
-  font-size: 3rem;
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--booklet-text-dark);
-  margin-bottom: 1.25rem;
-  letter-spacing: -0.015em;
-}
-
-.features-subheading {
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  color: var(--booklet-text-body);
-  max-width: 580px;
-}
-
-/* Asymmetric layout */
-.features-layout {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  grid-template-rows: auto auto;
-  gap: 2.5rem;
-  max-width: 1200px;
-}
-
-/* Primary feature - large emphasis */
-.feature-primary {
-  grid-column: 1;
-  grid-row: 1 / 3;
-  background: var(--booklet-surface-white);
-  border: 1px solid var(--booklet-border);
-  border-radius: var(--booklet-radius);
-  padding: 3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  transition: all 0.3s ease;
-}
-
-.feature-primary:hover {
-  box-shadow: 0 8px 24px rgba(42, 45, 46, 0.1);
-  transform: translateY(-2px);
-}
-
-.feature-visual {
-  width: 100%;
-  height: 220px;
-  background: var(--booklet-green-bg);
-  border-radius: var(--booklet-radius-sm);
+.step-visual {
+  width: 140px;
+  height: 140px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .visual-preview {
-  font-size: 4rem;
-  color: var(--booklet-green);
-  opacity: 0.6;
-}
-
-.feature-title-large {
-  font-family: var(--booklet-font-serif);
-  font-size: 2rem;
-  font-weight: 500;
-  color: var(--booklet-text-dark);
-  margin-bottom: 0.75rem;
-  line-height: 1.25;
-}
-
-.feature-description {
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--booklet-text-body);
-}
-
-/* Secondary features - medium cards */
-.features-secondary {
-  grid-column: 2;
-  grid-row: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.feature-compact {
+  width: 100%;
+  height: 100%;
   background: var(--booklet-surface-white);
   border: 1px solid var(--booklet-border);
-  border-radius: var(--booklet-radius);
-  padding: 2rem;
-  transition: all 0.25s ease;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(42, 45, 46, 0.08);
+  transition: all 0.3s ease;
 }
 
-.feature-compact:hover {
-  border-color: var(--booklet-border-dark);
-  transform: translateX(2px);
+.workflow-step:hover .visual-preview {
+  box-shadow: 0 4px 16px rgba(42, 45, 46, 0.12);
+  transform: translateY(-2px);
 }
 
-.feature-icon-sm {
-  font-size: 1.75rem;
-  color: var(--booklet-green);
-  margin-bottom: 1rem;
-  display: block;
+/* Barcode preview */
+.preview-barcode {
+  display: flex;
+  gap: 2px;
+  padding: 1rem;
 }
 
-.feature-title-sm {
+.barcode-line {
+  width: 3px;
+  height: 50px;
+  background: var(--booklet-text-dark);
+}
+
+.barcode-line:nth-child(even) {
+  height: 45px;
+}
+
+.barcode-line:nth-child(3n) {
+  width: 4px;
+}
+
+/* Book preview */
+.preview-book {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.book-mini {
+  width: 30px;
+  height: 44px;
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(42, 45, 46, 0.2);
+}
+
+.book-details-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.detail-line {
+  width: 50px;
+  height: 3px;
+  background: var(--booklet-text-muted);
+  border-radius: 2px;
+}
+
+.detail-line.short {
+  width: 35px;
+}
+
+/* Collection preview */
+.preview-collection {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.375rem;
+  padding: 1rem;
+}
+
+.collection-book {
+  width: 24px;
+  height: 36px;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(42, 45, 46, 0.2);
+}
+
+.step-content {
+  max-width: 180px;
+}
+
+.step-title {
   font-family: var(--booklet-font-serif);
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   font-weight: 500;
   color: var(--booklet-text-dark);
   margin-bottom: 0.5rem;
   line-height: 1.3;
 }
 
-.feature-text-sm {
+.step-description {
   font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--booklet-text-body);
-  margin: 0;
+  line-height: 1.5;
+  color: var(--booklet-text-muted);
 }
 
-/* Tertiary features - minimal list */
-.features-tertiary {
-  grid-column: 2;
-  grid-row: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding: 1.5rem;
+/* ==========================================
+   LIBRARY PREVIEW
+   ========================================== */
+
+.booklet-library-preview {
   background: var(--booklet-surface-white);
-  border: 1px solid var(--booklet-border);
-  border-radius: var(--booklet-radius);
+  padding: 6rem 0;
+  border-top: 1px solid var(--booklet-border);
 }
 
-.feature-minimal {
+.preview-heading {
+  font-family: var(--booklet-font-serif);
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: var(--booklet-text-dark);
+  text-align: center;
+  margin-bottom: 3rem;
+  letter-spacing: -0.015em;
+}
+
+.mock-library {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--booklet-bg-ivory);
+  border: 1px solid var(--booklet-border);
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 4px 16px rgba(42, 45, 46, 0.08);
+}
+
+.library-controls {
   display: flex;
-  align-items: flex-start;
-  gap: 1rem;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
   padding-bottom: 1.5rem;
   border-bottom: 1px solid var(--booklet-border);
+  flex-wrap: wrap;
 }
 
-.feature-minimal:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--booklet-border);
+  border-radius: 4px;
+  background: white;
+  font-size: 0.875rem;
+  color: var(--booklet-text-muted);
+  transition: all 0.2s ease;
 }
 
-.feature-minimal i {
-  font-size: 1.5rem;
+.control-item.active {
+  background: var(--booklet-green);
+  color: white;
+  border-color: var(--booklet-green);
+}
+
+.control-item i {
+  font-size: 1rem;
+}
+
+.book-grid-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 1.5rem 1rem;
+  margin-bottom: 2rem;
+}
+
+.book-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.book-preview-mobile {
+  display: none;
+}
+
+.book-cover-preview {
+  width: 100%;
+  aspect-ratio: 2/3;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(42, 45, 46, 0.12);
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-preview:hover .book-cover-preview {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(42, 45, 46, 0.16);
+}
+
+.cover-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.book-preview-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.book-preview-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--booklet-text-dark);
+  font-family: var(--booklet-font-serif);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.book-preview-status {
   color: var(--booklet-green);
-  margin-top: 0.25rem;
+  font-size: 0.875rem;
   flex-shrink: 0;
 }
 
-.feature-title-xs {
-  font-family: var(--booklet-font-serif);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--booklet-text-dark);
-  margin: 0 0 0.25rem 0;
-  line-height: 1.4;
+.library-features {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--booklet-border);
 }
 
-.feature-text-xs {
+.feature-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.875rem;
-  line-height: 1.5;
   color: var(--booklet-text-muted);
-  margin: 0;
+}
+
+.feature-label i {
+  font-size: 1rem;
+  color: var(--booklet-green);
 }
 
 /* ==========================================
@@ -1409,16 +1286,12 @@ onMounted(() => {
 }
 
 /* ==========================================
-   FINAL CTA SECTION
-   ========================================== */
-
-/* ==========================================
-   FINAL CTA - EDITORIAL CLOSING
+   FINAL CTA
    ========================================== */
 
 .booklet-final-cta {
   background: var(--booklet-forest);
-  padding: 8rem 0;
+  padding: 6rem 0;
   position: relative;
   overflow: hidden;
 }
@@ -1432,57 +1305,29 @@ onMounted(() => {
   pointer-events: none;
 }
 
-.final-cta-layout {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 4rem;
-  align-items: center;
+.final-cta-content {
   position: relative;
   z-index: 10;
-}
-
-.cta-content {
-  color: white;
-  max-width: 640px;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
 .cta-headline {
   font-family: var(--booklet-font-serif);
-  font-size: 3.25rem;
-  font-weight: 400;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.015em;
-  color: white;
-}
-
-.cta-headline span {
-  display: block;
-}
-
-.cta-line {
-  font-size: 0.75em;
-  font-weight: 400;
-  opacity: 0.9;
-}
-
-.cta-emphasis {
-  font-size: 1em;
+  font-size: 3rem;
   font-weight: 500;
-  font-style: italic;
-  margin: 0.1em 0;
+  line-height: 1.2;
+  color: white;
+  margin-bottom: 1rem;
+  letter-spacing: -0.015em;
 }
 
 .cta-subtitle {
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
   margin-bottom: 2.5rem;
-  max-width: 500px;
-}
-
-.cta-action {
-  display: inline-block;
 }
 
 .cta-button-final {
@@ -1524,68 +1369,36 @@ onMounted(() => {
   transform: translateX(3px);
 }
 
-/* CTA decorative visual */
-.cta-visual {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 400px;
-}
-
-.cta-book-stack {
-  position: relative;
-  transform: rotate(-8deg);
-  opacity: 0.2;
-}
-
-.cta-book {
-  width: 200px;
-  height: 280px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border-radius: 4px;
-  border-left: 6px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 
-    inset -2px 0 0 rgba(0, 0, 0, 0.1),
-    0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
 /* ==========================================
    FOOTER
    ========================================== */
 
 .booklet-footer {
   background: var(--booklet-bg-beige);
-  color: var(--booklet-text-body);
   padding: 3rem 0 2rem;
   border-top: 1px solid var(--booklet-border);
 }
 
 .footer-content {
-  margin-bottom: 2rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
 }
 
-.footer-brand {
-  max-width: 400px;
-}
-
-.footer-wordmark {
-  font-family: var(--booklet-font-serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--booklet-text-dark);
-  margin-bottom: 0.75rem;
-  letter-spacing: 0.05em;
+.footer-logo {
+  width: 80px;
+  height: auto;
+  margin: 0 auto 0.75rem;
+  display: block;
 }
 
 .footer-tagline {
-  color: var(--booklet-text-body);
+  color: var(--booklet-text-muted);
   font-size: 0.9375rem;
   line-height: 1.5;
 }
 
 .footer-bottom {
-  padding-top: 2rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--booklet-border);
   text-align: center;
 }
@@ -1603,180 +1416,94 @@ onMounted(() => {
 /* Tablet - Medium (768px and below) - Keep side by side */
 @media (max-width: 768px) {
   .booklet-hero {
-    padding: 4rem 0;
+    min-height: auto;
+    padding: 6rem 0 4rem;
   }
 
   .hero-layout {
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    min-height: auto;
-  }
-
-  .hero-content {
-    padding: 2rem;
-  }
-
-  .hero-headline {
-    font-size: 2.5rem;
-  }
-
-  .hero-description {
-    font-size: 0.9375rem;
-  }
-
-  .hero-visual {
-    min-height: 500px;
-  }
-
-  .phone-interface {
-    width: 240px;
-    height: 500px;
-  }
-
-  .hero-books-stack {
-    left: -10px;
-    display: block;
-  }
-
-  .book-visual {
-    width: 140px;
-    height: 190px;
-  }
-
-  .hero-quote {
-    right: -20px;
-    bottom: 20px;
-    font-size: 0.75rem;
-  }
-
-  .quote-mark {
-    font-size: 4rem;
-  }
-
-  .workflow-journey {
-    grid-template-columns: 1fr;
-    max-width: 500px;
-    margin: 0 auto;
-  }
-
-  .step-connector {
-    display: none;
-  }
-
-  .features-layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-  }
-
-  .feature-primary {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .features-secondary,
-  .features-tertiary {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .final-cta-layout {
     grid-template-columns: 1fr;
     gap: 3rem;
   }
 
-  .cta-visual {
+  .hero-logo {
+    width: 100px;
+  }
+
+  .hero-headline {
+    font-size: 3rem;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-description {
+    margin: 0 auto;
+  }
+
+  .phone-interface {
+    width: 280px;
+    height: 580px;
+    margin: 0 auto;
+  }
+
+  .workflow-journey {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .workflow-connector {
     display: none;
   }
 
-  .workflow-heading,
-  .features-heading {
-    font-size: 2.25rem;
+  .step-visual {
+    width: 120px;
+    height: 120px;
+  }
+
+  .book-grid-preview {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .book-preview-desktop {
+    display: none;
+  }
+
+  .book-preview-mobile {
+    display: flex;
+  }
+
+  .preview-heading {
+    font-size: 2rem;
   }
 
   .cta-headline {
     font-size: 2.5rem;
   }
 
-  .section-heading {
-    font-size: 2rem;
-  }
-
-  .section-subheading {
-    font-size: 1rem;
-  }
-
   .booklet-how-it-works,
-  .booklet-features {
-    padding: 4rem 0;
-  }
-
-  .workflow-steps,
-  .features-grid {
-    gap: 1.5rem;
-  }
-
-  .cta-headline {
-    font-size: 2rem;
-  }
-
-  .cta-subtitle {
-    font-size: 1rem;
-  }
-
+  .booklet-library-preview,
   .booklet-final-cta {
     padding: 4rem 0;
   }
 }
 
-/* Mobile - Stacked Layout (640px and below) */
 @media (max-width: 640px) {
   .booklet-hero {
-    padding: 4rem 0;
-    min-height: auto;
+    padding: 5rem 0 3rem;
   }
 
-  .hero-layout {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    min-height: auto;
-  }
-
-  .hero-content {
-    padding: 2rem;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.75);
-    margin: 0 auto;
-    max-width: 100%;
-    text-align: center;
-    height: auto;
-  }
-
-  .hero-eyebrow {
-    text-align: center;
-  }
-
-  .hero-cta {
-    text-align: center;
-  }
-
-  .hero-description {
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 100%;
-  }
-
-  .hero-eyebrow {
-    margin-bottom: 1rem;
+  .hero-logo {
+    width: 80px;
   }
 
   .hero-headline {
-    font-size: 1.875rem;
-    margin-bottom: 1rem;
+    font-size: 3.5rem;
   }
 
-  .headline-primary,
-  .headline-secondary {
-    font-size: 0.7em;
+  .headline-line {
+    font-size: 0.55em;
   }
 
   .headline-emphasis {
@@ -1784,67 +1511,22 @@ onMounted(() => {
   }
 
   .hero-description {
-    font-size: 0.875rem;
-    margin-bottom: 1.5rem;
-    max-width: 100%;
+    font-size: 1rem;
   }
 
-  .cta-button-hero,
-  .cta-button-final {
-    padding: 0.875rem 1.5rem;
-    font-size: 0.9375rem;
+  .cta-button-hero {
     width: 100%;
     justify-content: center;
   }
 
-  .hero-visual {
-    height: 360px;
-    justify-content: center;
-  }
-
   .phone-interface {
-    width: 200px;
-    height: 420px;
+    width: 260px;
+    height: 540px;
   }
 
-  .phone-wrapper {
-    transform: translateX(0);
-  }
-
-  .scan-view {
-    padding: 2.5rem 1.25rem 1.75rem;
-  }
-
-  .viewfinder {
-    width: 130px;
-    height: 130px;
-  }
-
-  .corner {
-    width: 30px;
-    height: 30px;
-  }
-
-  /* Hide book stack on mobile */
-  .hero-books-stack {
-    display: none;
-  }
-
-  .hero-quote {
-    display: none;
-  }
-
-  .section-heading {
-    font-size: 1.75rem;
-  }
-
-  .section-subheading {
-    font-size: 0.9375rem;
-  }
-
-  .booklet-how-it-works,
-  .booklet-features {
-    padding: 3rem 0;
+  .step-visual {
+    width: 100px;
+    height: 100px;
   }
 
   .step-title {
@@ -1852,166 +1534,62 @@ onMounted(() => {
   }
 
   .step-description {
-    font-size: 0.9375rem;
-  }
-
-  .feature-title {
-    font-size: 1.125rem;
-  }
-
-  .feature-description {
     font-size: 0.875rem;
   }
 
-  .cta-headline {
+  .mock-library {
+    padding: 1.5rem;
+  }
+
+  .book-grid-preview {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .book-preview-desktop {
+    display: none;
+  }
+
+  .book-preview-mobile {
+    display: flex;
+  }
+
+  .preview-heading {
     font-size: 1.75rem;
+  }
+
+  .library-features {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-headline {
+    font-size: 2rem;
   }
 
   .cta-subtitle {
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
-  .booklet-final-cta {
-    padding: 3rem 0;
-  }
-
-  .footer-wordmark {
-    font-size: 1.125rem;
-  }
-
-  .footer-tagline {
-    font-size: 0.875rem;
+  .cta-button-final {
+    width: 100%;
+    justify-content: center;
   }
 }
 
-/* Mobile - Small (480px and below) */
 @media (max-width: 480px) {
-  .booklet-container {
-    padding: 0 1.25rem;
-  }
-
-  .booklet-hero {
-    padding: 3rem 0 2rem;
-    min-height: auto;
-  }
-
-  .hero-layout {
-    gap: 2.5rem;
-  }
-
-  .hero-content {
-    padding: 1.75rem;
-    background: rgba(255, 255, 255, 0.8);
-  }
-
   .hero-headline {
-    font-size: 1.75rem;
-  }
-
-  .hero-description {
-    font-size: 0.875rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .hero-visual {
-    min-height: 400px;
-    height: auto;
-    justify-content: center;
-  }
-
-  .hero-phone-wrapper {
-    transform: translateX(0);
+    font-size: 2rem;
   }
 
   .phone-interface {
-    width: 200px;
-    height: 420px;
+    width: 240px;
+    height: 500px;
   }
 
-  .scan-view {
-    padding: 2rem 1rem 1.5rem;
-  }
-
-  .viewfinder {
-    width: 110px;
-    height: 110px;
-  }
-
-  .corner {
-    width: 25px;
-    height: 25px;
-    border-width: 2px;
-  }
-
-  .barcode-wrapper {
-    padding: 0.5rem 0.75rem;
-  }
-
-  /* Keep book stack hidden on small mobile */
-
-  .barcode {
-    padding: 0.25rem;
-    gap: 1px;
-  }
-
-  .barcode-bar {
-    height: 28px;
-    width: 2px !important;
-  }
-
-  .barcode-bar:nth-child(odd) {
-    height: 26px;
-  }
-
-  .isbn-text {
-    font-size: 0.5625rem;
-  }
-
-  .book-result-card {
-    padding: 0.5rem;
+  .book-grid-preview {
+    grid-template-columns: repeat(3, 1fr);
     gap: 0.5rem;
-  }
-
-  .book-cover-thumb {
-    width: 36px;
-    height: 50px;
-  }
-
-  .book-icon {
-    font-size: 1.125rem;
-  }
-
-  .book-result-title {
-    font-size: 0.625rem;
-    margin-bottom: 0.25rem;
-  }
-
-  .book-result-status {
-    font-size: 0.5625rem;
-    gap: 0.25rem;
-  }
-
-  .status-dot {
-    width: 4px;
-    height: 4px;
-  }
-
-  .workflow-card,
-  .feature-card,
-  .scenario-card {
-    padding: 1.75rem;
-  }
-
-  .cta-headline {
-    font-size: 1.625rem;
-  }
-
-  .booklet-final-cta {
-    padding: 4rem 0;
-  }
-
-  .footer-content {
-    gap: 1.5rem;
   }
 }
 </style>

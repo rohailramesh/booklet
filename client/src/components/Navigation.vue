@@ -47,8 +47,7 @@ const logout = async () => {
         to="/"
         @click="navbarCollapsed = true"
       >
-        <i class="bi bi-book-fill"></i>
-        <span>{{ appTitle }}</span>
+        <img src="/booklet-logo.png" alt="BOOKLET" class="nav-logo" />
       </router-link>
 
       <!-- Desktop Menu -->
@@ -138,23 +137,17 @@ const logout = async () => {
 .booklet-nav-brand {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  font-family: var(--booklet-font-serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--booklet-text-dark);
   text-decoration: none;
-  transition: color 0.2s ease;
-  letter-spacing: -0.01em;
-}
-
-.booklet-nav-brand i {
-  font-size: 1.75rem;
-  color: var(--booklet-green);
+  transition: opacity 0.2s ease;
 }
 
 .booklet-nav-brand:hover {
-  color: var(--booklet-green);
+  opacity: 0.8;
+}
+
+.nav-logo {
+  height: 36px;
+  width: auto;
 }
 
 /* Desktop Menu */
@@ -312,12 +305,8 @@ const logout = async () => {
     height: 64px;
   }
 
-  .booklet-nav-brand {
-    font-size: 1.25rem;
-  }
-
-  .booklet-nav-brand i {
-    font-size: 1.5rem;
+  .nav-logo {
+    height: 32px;
   }
 }
 </style>
