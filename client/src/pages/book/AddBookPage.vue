@@ -315,10 +315,13 @@ watch(scannedCode, (code) => {
               <!-- Reading Status Selector -->
               <div class="status-selector">
                 <label class="status-label">Reading Status</label>
-                <select v-model="readingStatus" class="status-select">
-                  <option value="to-read">To Read</option>
-                  <option value="read">Already Read</option>
-                </select>
+                <div class="status-select-wrapper">
+                  <select v-model="readingStatus" class="status-select">
+                    <option value="to-read">To Read</option>
+                    <option value="read">Already Read</option>
+                  </select>
+                  <i class="bi bi-chevron-down status-chevron"></i>
+                </div>
               </div>
 
               <div class="preview-actions">
@@ -671,22 +674,60 @@ watch(scannedCode, (code) => {
   font-family: var(--booklet-font-sans);
 }
 
+/* Status Select Wrapper - Makes dropdown more obvious */
+.status-select-wrapper {
+  position: relative;
+}
+
 .status-select {
   width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--booklet-border);
+  padding: 0.75rem 2.5rem 0.75rem 1rem; /* Extra padding for chevron */
+  border: 2px solid var(--booklet-border);
   border-radius: var(--booklet-radius-sm);
   background-color: var(--booklet-surface-white);
   color: var(--booklet-text-body);
   font-family: var(--booklet-font-sans);
   font-size: 1rem;
+  font-weight: 500;
   cursor: pointer;
+  transition: all 0.2s ease;
+  appearance: none; /* Remove default dropdown arrow */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.status-select:hover {
+  border-color: var(--booklet-border-dark);
+  background-color: var(--booklet-bg-page);
 }
 
 .status-select:focus {
   outline: none;
   border-color: var(--booklet-green);
   box-shadow: 0 0 0 3px rgba(92, 116, 87, 0.1);
+  background-color: var(--booklet-surface-white);
+}
+
+/* Chevron Icon */
+.status-chevron {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.875rem;
+  color: var(--booklet-text-muted);
+  pointer-events: none; /* Allows clicks to pass through to select */
+  transition: all 0.2s ease;
+}
+
+.status-select-wrapper:hover .status-chevron {
+  color: var(--booklet-text-body);
+}
+
+/* Rotate chevron when select is focused/active */
+.status-select:focus ~ .status-chevron {
+  transform: translateY(-50%) rotate(180deg);
+  color: var(--booklet-green);
 }
 
 .preview-actions {
