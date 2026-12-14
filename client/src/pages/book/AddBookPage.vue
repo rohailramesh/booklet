@@ -241,6 +241,7 @@ watch(scannedCode, (code) => {
             </div>
           </div>
           <p class="scan-hint">Point your camera at the barcode on the back of the book</p>
+          <p class="scan-hint">Allow a moment for scanner to focus please</p>
         </div>
 
         <!-- Manual Mode -->
