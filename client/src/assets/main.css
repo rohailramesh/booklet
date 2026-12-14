@@ -74,6 +74,49 @@
   --booklet-navy-hover: #3D4E3B;
 }
 
+/* Dark Mode */
+[data-theme="dark"] {
+  /* Dark backgrounds */
+  --booklet-bg-ivory: #0f1210;
+  --booklet-bg-beige: #161816;
+  --booklet-bg-page: #1a1c1a;
+  
+  /* Dark surfaces */
+  --booklet-surface-white: #1e201e;
+  --booklet-surface-cream: #232523;
+  
+  /* Keep greens vibrant but suitable for dark */
+  --booklet-green: #8ca687;
+  --booklet-green-muted: #9bb596;
+  --booklet-green-light: #adc5a8;
+  --booklet-green-bg: #1e2a1e;
+  
+  /* Dark contrast colors - keep buttons readable */
+  --booklet-forest: #8ca687;
+  --booklet-charcoal: #b5b7b5;
+  
+  /* Dark text colors - ensure readability */
+  --booklet-text-dark: #e5e7e5;
+  --booklet-text-body: #c8cac8;
+  --booklet-text-muted: #9a9c9a;
+  --booklet-text-light: #6e706e;
+  
+  /* Dark borders - subtle but visible */
+  --booklet-border: #2f322f;
+  --booklet-border-dark: #3f423f;
+  
+  /* Adjust earth tones for dark mode */
+  --booklet-earth-brown: #b59a7f;
+  --booklet-earth-terracotta: #d9a594;
+  
+  /* Adjust shadows for dark mode */
+  --booklet-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --booklet-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+  --booklet-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  --booklet-shadow-md: 0 8px 16px rgba(0, 0, 0, 0.6);
+  --booklet-shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.7);
+}
+
 /* BOOKLET Base Styles */
 body {
   font-family: var(--booklet-font-sans);
@@ -81,6 +124,19 @@ body {
   background-color: var(--booklet-bg-ivory);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Ensure images don't become too bright in dark mode */
+[data-theme="dark"] img:not(.nav-logo):not(.hero-logo):not(.footer-logo):not(.phone-logo) {
+  opacity: 0.9;
+}
+
+/* Fix logo brightness in dark mode */
+[data-theme="dark"] .nav-logo,
+[data-theme="dark"] .footer-logo,
+[data-theme="dark"] .phone-logo {
+  filter: brightness(3.0) contrast(1.1);
 }
 
 /* BOOKLET Utility Classes */
@@ -201,6 +257,16 @@ body {
   box-shadow: 0 4px 12px rgba(45, 62, 43, 0.2);
 }
 
+[data-theme="dark"] .booklet-btn-primary {
+  background-color: var(--booklet-green);
+  color: var(--booklet-bg-ivory);
+}
+
+[data-theme="dark"] .booklet-btn-primary:hover:not(:disabled) {
+  background-color: var(--booklet-green-light);
+  color: var(--booklet-bg-ivory);
+}
+
 .booklet-btn-primary:active:not(:disabled) {
   transform: translateY(0);
 }
@@ -252,7 +318,7 @@ body {
   box-shadow: var(--booklet-shadow);
   border: 1px solid var(--booklet-border);
   overflow: hidden;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
 }
 
 .booklet-card-hover:hover {

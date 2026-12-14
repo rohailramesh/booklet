@@ -28,7 +28,8 @@ const signIn = async () => {
     await authStore.login(loginData)
     router.replace({ name: 'books' })
   } catch (err: any) {
-    errorMessage.value = err?.message || 'Login failed'
+    // Error is already user-friendly from the store
+    errorMessage.value = err?.message || 'Unable to sign in. Please try again.'
   } finally {
     loading.value = false
   }
@@ -45,13 +46,6 @@ const signIn = async () => {
 
     <div class="auth-container">
       <div class="auth-card">
-        <!-- Brand Header -->
-        <div class="auth-brand">
-          <router-link to="/" class="brand-link">
-            <i class="bi bi-book-fill"></i>
-            <span>BOOKLET</span>
-          </router-link>
-        </div>
 
         <!-- Header -->
         <div class="auth-header">
@@ -168,6 +162,11 @@ const signIn = async () => {
     linear-gradient(135deg, rgba(250, 247, 242, 0.92) 0%, rgba(245, 241, 232, 0.88) 50%, rgba(250, 247, 242, 0.90) 100%);
 }
 
+[data-theme="dark"] .auth-bg-overlay {
+  background: 
+    linear-gradient(135deg, rgba(15, 18, 16, 0.85) 0%, rgba(15, 18, 16, 0.88) 50%, rgba(15, 18, 16, 0.92) 100%);
+}
+
 /* Container */
 .auth-container {
   position: relative;
@@ -202,6 +201,14 @@ const signIn = async () => {
     0 8px 32px rgba(42, 45, 46, 0.08),
     0 2px 8px rgba(42, 45, 46, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="dark"] .auth-card {
+  background: rgba(30, 32, 30, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 /* Brand Header */
@@ -311,6 +318,15 @@ const signIn = async () => {
   border-color: var(--booklet-green);
   box-shadow: 0 0 0 3px rgba(92, 116, 87, 0.1);
   background-color: white;
+}
+
+[data-theme="dark"] .form-input {
+  background-color: rgba(30, 32, 30, 0.6);
+  border-color: var(--booklet-border);
+}
+
+[data-theme="dark"] .form-input:focus {
+  background-color: var(--booklet-surface-white);
 }
 
 .form-input::placeholder {

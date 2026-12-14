@@ -103,9 +103,49 @@ const logOut = async () => {
 <style scoped>
 /* BOOKLET Profile Page */
 .booklet-profile-page {
+  position: relative;
   min-height: 100vh;
-  background-color: var(--booklet-bg-outer);
+  background: var(--booklet-bg-ivory);
   padding: 3rem 0 5rem;
+  overflow: hidden;
+}
+
+/* Add same background as hero */
+.booklet-profile-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600&q=80') center/cover;
+  opacity: 0;
+  animation: bgFadeIn 1.2s ease-out 0.2s forwards;
+  z-index: 1;
+}
+
+.booklet-profile-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0.82) 0%, 
+    rgba(250, 247, 242, 0.85) 50%, 
+    rgba(250, 247, 242, 0.88) 100%);
+  z-index: 2;
+}
+
+[data-theme="dark"] .booklet-profile-page::after {
+  background: linear-gradient(to bottom, 
+    rgba(15, 18, 16, 0.85) 0%, 
+    rgba(15, 18, 16, 0.88) 50%, 
+    rgba(15, 18, 16, 0.92) 100%);
+}
+
+@keyframes bgFadeIn {
+  to { opacity: 1; }
+}
+
+.booklet-profile-page > .booklet-container-narrow {
+  position: relative;
+  z-index: 10;
 }
 
 .profile-container {

@@ -2,9 +2,11 @@
 import { computed, ref } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useRouter } from 'vue-router'
+import { useTheme } from '@/composables/useTheme'
 
 const authStore = useAuthStore()
 const router = useRouter()
+const { theme, toggleTheme } = useTheme()
 
 const appTitle = ref('BOOKLET')
 const navbarCollapsed = ref(true)
@@ -62,6 +64,15 @@ const logout = async () => {
           {{ item.title }}
         </router-link>
 
+        <!-- Theme Toggle -->
+        <button 
+          @click="toggleTheme" 
+          class="theme-toggle"
+          :aria-label="theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'"
+        >
+          <i :class="theme === 'light' ? 'bi bi-moon-fill' : 'bi bi-sun-fill'"></i>
+        </button>
+
         <!-- Logout (authenticated only) -->
         <button
           v-if="isAuthenticated"
@@ -98,6 +109,16 @@ const logout = async () => {
         <i :class="['bi', item.icon]"></i>
         <span>{{ item.title }}</span>
       </router-link>
+
+      <!-- Theme Toggle Mobile -->
+      <button 
+        @click="toggleTheme" 
+        class="booklet-nav-mobile-link theme-toggle-mobile"
+        :aria-label="theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'"
+      >
+        <i :class="theme === 'light' ? 'bi bi-moon-fill' : 'bi bi-sun-fill'"></i>
+        <span>{{ theme === 'light' ? 'Dark Mode' : 'Light Mode' }}</span>
+      </button>
 
       <!-- Logout (authenticated only) -->
       <button
@@ -268,6 +289,38 @@ const logout = async () => {
   color: var(--booklet-green);
   background-color: var(--booklet-green-bg);
   font-weight: 600;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 1px solid var(--booklet-border);
+  border-radius: 50%;
+  color: var(--booklet-text-body);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  margin-left: 0.5rem;
+}
+
+.theme-toggle:hover {
+  background: var(--booklet-green-bg);
+  color: var(--booklet-green);
+  border-color: var(--booklet-green);
+}
+
+.theme-toggle-mobile {
+  width: 100%;
+  justify-content: flex-start;
+  border: none;
+  border-radius: 8px;
+  margin-left: 0;
+  padding: 0.875rem 1.25rem;
 }
 
 .booklet-nav-mobile-link i {

@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { useApi, useApiPrivate } from '@/composables/useApi'
 import type { IState, IUser, ILoginData, IRegisterData } from './types'
+import { getUserFriendlyError, getAuthError } from '@/utils/errorMessages'
 
 export const useAuthStore = defineStore('auth', {
   state: (): IState & { loading: boolean; refreshToken: string } => ({
@@ -52,6 +53,9 @@ export const useAuthStore = defineStore('auth', {
         localStorage.setItem('refresh_token', data.refresh_token)
 
         await this.getUser()
+      } catch (error) {
+        const friendlyError = getAuthError(error)
+        throw new Error(friendlyError)
       } finally {
         this.setLoading(false)
       }
@@ -61,6 +65,9 @@ export const useAuthStore = defineStore('auth', {
       this.setLoading(true)
       try {
         await useApi().post('/api/auth/register', payload)
+      } catch (error) {
+        const friendlyError = getUserFriendlyError(error, 'Unable to create account. Please try again.')
+        throw new Error(friendlyError)
       } finally {
         this.setLoading(false)
       }
@@ -71,6 +78,9 @@ export const useAuthStore = defineStore('auth', {
       try {
         const { data } = await useApiPrivate().get('/api/auth/user')
         this.user = data
+      } catch (error) {
+        const friendlyError = getUserFriendlyError(error, 'Unable to load user information.')
+        throw new Error(friendlyError)
       } finally {
         this.setLoading(false)
       }
@@ -96,7 +106,7 @@ export const useAuthStore = defineStore('auth', {
     async refresh() {
       if (!this.refreshToken) {
         const stored = localStorage.getItem('refresh_token')
-        if (!stored) throw new Error('No refresh token available')
+        if (!stored) throw new Error('Your session has expired. Please sign in again.')
         this.refreshToken = stored
       }
 
@@ -107,7 +117,7 @@ export const useAuthStore = defineStore('auth', {
         this.accessToken = data.access_token
       } catch (error) {
         this.reset()
-        throw new Error('Refresh failed')
+        throw new Error('Your session has expired. Please sign in again.')
       }
     },
 

@@ -3,6 +3,7 @@ import { onMounted, ref, computed } from 'vue'
 import { useBookStore } from '@/stores/book'
 import type { IBook } from '@/stores/types'
 import BookCover from '@/components/BookCover.vue'
+import FeedbackForm from '@/components/FeedbackForm.vue'
 
 const bookStore = useBookStore()
 
@@ -317,6 +318,13 @@ onMounted(async () => {
 
     <!-- Modal Backdrop -->
     <div v-if="bookToDelete" class="modal-backdrop fade show" @click="closeModal"></div>
+
+    <!-- Feedback Section -->
+    <section class="library-feedback-section" v-if="bookStore.books.length > 0">
+      <div class="booklet-container">
+        <FeedbackForm />
+      </div>
+    </section>
   </div>
 </template>
 
@@ -691,6 +699,34 @@ onMounted(async () => {
 
 .modal-backdrop {
   z-index: 1050;
+}
+
+/* Modal Dark Mode Support */
+[data-theme="dark"] .modal-content {
+  background-color: var(--booklet-surface-white);
+  color: var(--booklet-text-dark);
+}
+
+[data-theme="dark"] .modal-header {
+  border-bottom-color: var(--booklet-border);
+}
+
+[data-theme="dark"] .modal-footer {
+  border-top-color: var(--booklet-border);
+}
+
+[data-theme="dark"] .modal-body .bg-light {
+  background-color: var(--booklet-bg-page) !important;
+}
+
+/* ==========================================
+   FEEDBACK SECTION
+   ========================================== */
+
+.library-feedback-section {
+  background: var(--booklet-bg-ivory);
+  padding: 5rem 0;
+  border-top: 1px solid var(--booklet-border);
 }
 
 /* ==========================================

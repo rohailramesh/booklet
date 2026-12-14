@@ -2,6 +2,7 @@
 import { onMounted, ref, computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useRouter } from 'vue-router'
+import FeedbackForm from '@/components/FeedbackForm.vue'
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -391,6 +392,13 @@ onMounted(() => {
       </div>
     </section>
 
+    <!-- Feedback Section -->
+    <section class="booklet-feedback-section">
+      <div class="booklet-container">
+        <FeedbackForm />
+      </div>
+    </section>
+
     <!-- Footer -->
     <footer class="booklet-footer">
       <div class="booklet-container">
@@ -399,7 +407,15 @@ onMounted(() => {
           <p class="footer-tagline">A little home for your books.</p>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2027 BOOKLET</p>
+          <span style="color: var(--booklet-text-muted);">
+  &copy; 2027 BOOKLET -
+</span>
+          <a
+            href="https://www.rohailramesh.com"
+            style="text-decoration: none; color: var(--booklet-text-muted); border-bottom: 1px solid var(--booklet-text-muted);"
+            target="_blank"
+            rel="noopener noreferrer"
+          >ROHAIL RAMESH</a>
         </div>
       </div>
     </footer>
@@ -459,6 +475,14 @@ onMounted(() => {
       rgba(255, 255, 255, 0.82) 0%, 
       rgba(250, 247, 242, 0.85) 50%, 
       rgba(250, 247, 242, 0.88) 100%);
+}
+
+[data-theme="dark"] .hero-bg-overlay {
+  background: 
+    linear-gradient(to bottom, 
+      rgba(15, 18, 16, 0.85) 0%, 
+      rgba(15, 18, 16, 0.88) 50%, 
+      rgba(15, 18, 16, 0.92) 100%);
 }
 
 .hero-container {
@@ -610,13 +634,21 @@ onMounted(() => {
 .phone-screen {
   width: 100%;
   height: 100%;
-  background: white;
+  background: var(--booklet-surface-white);
   border-radius: 32px;
   overflow: hidden;
   box-shadow: 
     0 0 0 8px var(--booklet-charcoal),
     0 0 0 9px rgba(42, 45, 46, 0.1),
     0 24px 64px rgba(42, 45, 46, 0.2);
+}
+
+[data-theme="dark"] .phone-screen {
+  background: #1e201e;
+  box-shadow: 
+    0 0 0 8px #3f423f,
+    0 0 0 9px rgba(255, 255, 255, 0.05),
+    0 24px 64px rgba(0, 0, 0, 0.8);
 }
 
 /* Scan View */
@@ -628,7 +660,7 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem 1.5rem 2rem;
-  background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+  background: linear-gradient(to bottom, var(--booklet-bg-page) 0%, var(--booklet-surface-white) 100%);
 }
 
 /* Phone Header */
@@ -705,7 +737,7 @@ onMounted(() => {
   align-items: center;
   gap: 0.375rem;
   padding: 0.75rem 1rem;
-  background: white;
+  background: var(--booklet-surface-white);
   border-radius: 4px;
   border: 1px solid var(--booklet-border);
   box-shadow: 0 2px 8px rgba(42, 45, 46, 0.08);
@@ -778,7 +810,7 @@ onMounted(() => {
   width: 100%;
   max-width: 100%;
   padding: 0.75rem;
-  background: white;
+  background: var(--booklet-surface-white);
   border-radius: 6px;
   border: 1px solid var(--booklet-border);
   box-shadow: 0 4px 12px rgba(42, 45, 46, 0.08);
@@ -1101,7 +1133,7 @@ onMounted(() => {
 .mock-library {
   max-width: 900px;
   margin: 0 auto;
-  background: var(--booklet-bg-ivory);
+  background: var(--booklet-surface-white);
   border: 1px solid var(--booklet-border);
   border-radius: 8px;
   padding: 2rem;
@@ -1124,7 +1156,7 @@ onMounted(() => {
   padding: 0.5rem 1rem;
   border: 1px solid var(--booklet-border);
   border-radius: 4px;
-  background: white;
+  background: var(--booklet-bg-page);
   font-size: 0.875rem;
   color: var(--booklet-text-muted);
   transition: all 0.2s ease;
@@ -1134,6 +1166,11 @@ onMounted(() => {
   background: var(--booklet-green);
   color: white;
   border-color: var(--booklet-green);
+}
+
+[data-theme="dark"] .control-item.active {
+  background: var(--booklet-green);
+  color: var(--booklet-text-dark);
 }
 
 .control-item i {
@@ -1317,6 +1354,24 @@ onMounted(() => {
   overflow: hidden;
 }
 
+[data-theme="dark"] .booklet-final-cta {
+  background: linear-gradient(135deg, #1e2a1e 0%, #1a1c1a 100%);
+}
+
+[data-theme="dark"] .cta-headline,
+[data-theme="dark"] .cta-subtitle {
+  color: var(--booklet-text-dark);
+}
+
+[data-theme="dark"] .cta-button-final {
+  background: var(--booklet-green);
+  color: var(--booklet-bg-ivory);
+}
+
+[data-theme="dark"] .cta-button-final:hover {
+  background: var(--booklet-green-light);
+}
+
 .cta-texture {
   position: absolute;
   inset: 0;
@@ -1388,6 +1443,16 @@ onMounted(() => {
 
 .cta-button-final:hover .button-arrow {
   transform: translateX(3px);
+}
+
+/* ==========================================
+   FEEDBACK SECTION
+   ========================================== */
+
+.booklet-feedback-section {
+  background: var(--booklet-bg-ivory);
+  padding: 6rem 0;
+  border-top: 1px solid var(--booklet-border);
 }
 
 /* ==========================================

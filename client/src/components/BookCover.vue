@@ -100,6 +100,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* Book Cover Component - Full dark mode support via CSS variables */
 .book-cover-wrapper {
   position: relative;
   display: inline-block;

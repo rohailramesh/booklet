@@ -108,7 +108,7 @@ const lookupAndPreviewBook = async (isbn: string) => {
       coverUrl.value = `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`
     }
   } catch (e: any) {
-    lookupError.value = e.message || 'Could not find book details'
+    lookupError.value = 'We couldn\'t find this book. Please check the ISBN and try again, or enter the details manually.'
   } finally {
     loading.value = false
   }
@@ -130,10 +130,13 @@ const saveBook = async () => {
     })
     router.push('/books')
   } catch (err: any) {
-    if (err.status === 409 || err.message?.toLowerCase().includes('duplicate')) {
+    // Check for duplicate book error
+    const errorMsg = err.message || ''
+    if (err.status === 409 || errorMsg.toLowerCase().includes('already') || errorMsg.toLowerCase().includes('duplicate')) {
       lookupError.value = 'This book is already in your library!'
     } else {
-      saveError.value = err.message || 'Failed to save book'
+      // Error is already user-friendly from the store
+      saveError.value = errorMsg || 'Unable to save book. Please try again.'
     }
   } finally {
     loading.value = false
@@ -353,9 +356,49 @@ watch(scannedCode, (code) => {
 <style scoped>
 /* BOOKLET Add Book Page */
 .booklet-add-book-page {
+  position: relative;
   min-height: 100vh;
-  background-color: var(--booklet-bg-outer);
+  background: var(--booklet-bg-ivory);
   padding: 3rem 0 5rem;
+  overflow: hidden;
+}
+
+/* Add same background as hero */
+.booklet-add-book-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600&q=80') center/cover;
+  opacity: 0;
+  animation: bgFadeIn 1.2s ease-out 0.2s forwards;
+  z-index: 1;
+}
+
+.booklet-add-book-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0.82) 0%, 
+    rgba(250, 247, 242, 0.85) 50%, 
+    rgba(250, 247, 242, 0.88) 100%);
+  z-index: 2;
+}
+
+[data-theme="dark"] .booklet-add-book-page::after {
+  background: linear-gradient(to bottom, 
+    rgba(15, 18, 16, 0.85) 0%, 
+    rgba(15, 18, 16, 0.88) 50%, 
+    rgba(15, 18, 16, 0.92) 100%);
+}
+
+@keyframes bgFadeIn {
+  to { opacity: 1; }
+}
+
+.booklet-add-book-page > .booklet-container-narrow {
+  position: relative;
+  z-index: 10;
 }
 
 .add-book-container {
